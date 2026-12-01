@@ -95,7 +95,7 @@ function faceSp(bg,by,n){const g=(n===24?GRID:GRID2)[bg],h=n*1.25,cells=[],col=G
 let WORLD=[];
 let BGI=0;
 function scene(i){const a=[E('gbg'),E('gbgx')],n=a[1-BGI],im=purl(WALK[i]);if(a[BGI].style.backgroundImage===im)return; // crossfade the two outdoor layers
-  n.style.backgroundImage=im;n.style.opacity=1;a[BGI].style.opacity=0;BGI=1-BGI}
+  n.style.backgroundImage=im;n.style.opacity=1;a[BGI].style.opacity=0;BGI=1-BGI;const w=WASH[i%WASH.length],s=E('gs').style;s.setProperty('--w1',w[0]);s.setProperty('--w2',w[1])}
 function build(){const gs=E('gs');
   E('gbg').style.backgroundImage=purl(PHOTO.out);E('gbg2').style.backgroundImage=purl(PHOTO.room);WALK.forEach(f=>{new Image().src=purl(f).slice(5,-2)});
   WORLD.push({x:STOP.room+26,sp:DOOR});
@@ -152,11 +152,21 @@ function loop(now){if(E('v-play').hidden){G.raf=0;return}const tick=Math.floor(n
   if(G.dirty||G.walk||G.sew||G.vote||tick!==G.tick){G.tick=tick;G.dirty=false;render(now)}G.raf=requestAnimationFrame(loop)}
 const sew=()=>{G.sew=performance.now();G.dirty=true};
 function setWx(x){G.wx=x;E('gbg').style.translate=E('gbgx').style.translate=`${-x/STOP.cap*5}% 0`;G.dirty=true}
-function setYear(y){G.year=y;E('gage').innerHTML=`<span class="gsr">${y}, </span>Age ${y-C.by}`;G.dirty=true}
+function setYear(y){G.year=y;E('gage').innerHTML=`${ME?`Chapter ${CAST.indexOf(ME)+1} · `:''}<span class="gsr">${y}, </span>Age ${y-C.by}`;G.dirty=true}
 // the running record under the year: what you have done, and how many in the 2025 Congress list the same thing
 const rec=()=>{E('grec').innerHTML=G.cv.length?'<span class="mono">Your record</span>'+G.cv.map(v=>`<div><span>${v.d.slice(0,-1)}</span><b>${v.n}</b></div>`).join('')+'<small>number in the 2025 Congress</small>':''};
-const tint=()=>{E('gs').style.setProperty('--pc',pc());G.dirty=true};
-function walk(to,year){return new Promise(res=>{const run=G.run,from=G.wx,dur=RM.matches?0:Math.min(3200,Math.abs(to-from)*32);
+/* Color (Sydney, Dec 1: more colorful, more fun). Each character wears their generation's two-color ombre (GR): --pc and --pc2. */
+const tint=()=>{const s=E('gs').style,i=gi(C.by);s.setProperty('--pc',pc());s.setProperty('--pc2',GR[i][1]);G.dirty=true};
+/* A burst of typed characters flying out from an element, in the given colors. Off under reduced motion. */
+function burst(el,cols,n=26,big=false){if(RM.matches||!el)return;const gs=E('gs'),r=el.getBoundingClientRect(),g=gs.getBoundingClientRect(),x0=r.left+r.width/2-g.left,y0=r.top+(big?0:r.height/2)-g.top;
+  for(let i=0;i<n;i++){const s=document.createElement('i');s.className='gfx';s.textContent='#+x*o@'[i%6];const a=big?Math.PI*(.15+.7*Math.random()):Math.random()*Math.PI*2,d=(big?260:90)+Math.random()*(big?320:110);
+    s.style.cssText=`left:${x0+(big?(Math.random()-.5)*r.width:0)}px;top:${y0}px;color:${cols[i%cols.length]};--dx:${Math.cos(a)*d*(big?.9:1)}px;--dy:${(big?1:-1)*Math.sin(a)*d*(big?1.1:1)}px;--r:${(Math.random()-.5)*540}deg;animation-delay:${Math.random()*(big?400:60)}ms;font-size:${big?16+Math.random()*14:12+Math.random()*8}px`;
+    gs.append(s);setTimeout(()=>s.remove(),2200)}}
+/* Each choice has its own color, so a round of three cards reads as three different paths. */
+const CC={leg:'#8f7bff',law:'#7fc4ff',biz:'#ffb552',staff:'#3fd0a8',mayor:'#ff83bc',union:'#ff8a3d',corps:'#b6f09a'};
+/* A color wash over each scene's photo, a different hue per stop on the walk. */
+const WASH=[['#ff8fb1','#8f7bff'],['#ffb552','#ff5fa2'],['#3fd0a8','#7fc4ff'],['#8f7bff','#ff83bc'],['#ff8a3d','#ffe066']];
+function walk(to,year){return new Promise(res=>{const run=G.run,from=G.wx,dur=RM.matches?0:Math.min(2400,Math.abs(to-from)*32);
   if(!dur){setWx(to);if(year)setYear(year);return res()}
   G.walk=true;const t0=performance.now();let ticked=false;
   const step=now=>{if(run!==G.run){G.walk=false;return}const p=Math.min(1,(now-t0)/dur),e=p<.5?2*p*p:1-(-2*p+2)**2/2;setWx(from+(to-from)*e);
@@ -174,6 +184,11 @@ function say(who,text,choices=['Next']){return new Promise(res=>{const run=G.run
   box.onclick=e=>{const b=e.target.closest('button[data-j]');if(!done)return fin();if(b){box.onclick=null;return res(+b.dataset.j)}if(choices.length===1){box.onclick=null;res(0)}};
   if(RM.matches)fin();else iv=setInterval(()=>{if(run!==G.run)return clearInterval(iv);i++;show(i);if(i>=text.length)fin()},20)})}
 const q=(t,c)=>say('Quorum',t,c),hideDlg=()=>E('gdlg').hidden=true;
+/* Quorum talks without a button: the line types out, stays a moment, then moves on by itself; a tap skips (Sydney, Dec 1: too many clicks). */
+function blurt(text,ms=1600){return new Promise(res=>{const box=E('gdlg'),t=E('gtext'),run=G.run;box.hidden=false;E('gwho').textContent='Quorum';E('gsr').textContent='Quorum: '+text;E('gchoice').innerHTML='';
+  let i=0,end=0;const fin=()=>{if(end)return;end=1;clearInterval(iv);t.innerHTML=esc(text);G.talk=false;G.dirty=true;tm=setTimeout(go,RM.matches?ms+600:ms)},go=()=>{clearTimeout(tm);box.onclick=null;res()};let tm=0;
+  t.innerHTML='<span class="gghost">'+esc(text)+'</span>';G.talk=true;box.onclick=()=>end?go():fin();
+  const iv=RM.matches?0:setInterval(()=>{if(run!==G.run)return clearInterval(iv);i++;t.innerHTML=esc(text.slice(0,i))+'<span class="gghost">'+esc(text.slice(i))+'</span>';if(i>=text.length)fin()},18);if(RM.matches)fin()})}
 function over(html,cls=''){const o=E('gover');o.className='gover '+cls;o.innerHTML=html;o.hidden=false;o.onclick=null;o.scrollTop=0;E('gs').classList.toggle('inroom',cls==='room'||cls==='end');G.dirty=true;paint();
   if(cls!=='create'){const b=o.querySelector('.pbtn');if(b)b.focus({preventScroll:true})}}
 const unover=()=>{E('gover').hidden=true;E('gover').innerHTML='';E('gs').classList.remove('inroom');G.dirty=true};
@@ -192,9 +207,9 @@ function paint(){document.querySelectorAll('#gover canvas[data-q]').forEach(cv=>
 const st=(t,c=4,col='')=>`<canvas data-t="${esc(t)}" data-c="${c}" data-col="${col}" role="img" aria-label="${esc(String(t).replace(/\|/g,' '))}"></canvas>`;
 
 /* ---- scenes ---- */
-function titleScene(){return new Promise(res=>{G.mode='title';sew();
-  over(`<div class="gtitle"><span class="mono">A game about getting into Congress</span><div><button class="pbtn" data-act="go">New game</button><span class="mono">Real members · real elections · 2017 to 2025</span><button class="glink" data-act="rules">How the game works</button></div></div>`,'title');
-  E('gover').onclick=e=>{if(e.target.closest('[data-act=rules]'))return rules();if(e.target.closest('[data-act=go]'))res()}})}
+function titleScene(){return new Promise(res=>{G.mode='title';sew();const mid=CH>0&&CH<3;
+  over(`<div class="gtitle"><div class="gtop"><span class="mono">A game in three chapters</span><p class="gq">Does building a résumé get you a seat in Congress? Play three people waiting for three real seats.</p></div><div>${mid?`<button class="pbtn" data-act="go">Continue: chapter ${CH+1}</button><button class="glink" data-act="new">Start over</button>`:`<button class="pbtn" data-act="new">Start chapter 1</button>`}<span class="mono">Real members · real elections · 2017 to 2025</span><button class="glink" data-act="rules">How the game works</button></div></div>`,'title');
+  E('gover').onclick=e=>{if(e.target.closest('[data-act=rules]'))return rules();if(e.target.closest('[data-act=new]')){CH=0;OUT=[];return res(0)}if(e.target.closest('[data-act=go]'))res(CH)}})}
 const rules=()=>{const d=document.querySelector('#v-play>details.more');if(d)d.open=true};
 function prev(){const p=E('gpv');if(!p)return;drawSp(p,charSp(C),Math.max(6,Math.min(13,Math.floor(p.parentElement.clientHeight/27))),true)}
 function creator(){return new Promise(res=>{G.mode='blank';G.dirty=true;
@@ -307,10 +322,20 @@ const PTS={leg:['Run for state legislature','Served in a state legislature',251,
   mayor:['Run for mayor','Was a mayor',38,'38 members of the 2025 Congress were mayors.'],
   union:['Organize a union','Organized a union',5,'5 House members in 2025 were union representatives.'],
   corps:['Join AmeriCorps','Joined AmeriCorps',3,'3 members of the 2025 Congress were AmeriCorps volunteers.']};
+/* real first steps for a choice, shown after you pick it (checked Dec 1, 2026) */
+const REAL={staff:['https://www.house.gov/educators-and-students/college-internships','House internships, for real'],corps:['https://americorps.gov/','AmeriCorps, for real'],leg:['https://pluralpolicy.com/find-your-legislator','Meet your state legislators'],mayor:['https://ballotpedia.org/Sample_Ballot_Lookup','See the local races on your ballot']};
+/* Quorum's reaction to each pick (Sydney, Dec 1: make it fun). The jokes are the pigeon's; every number is the CRS count in PTS. */
+const QUIP={leg:'State legislature. 251 members of the 2025 Congress did this one. Nearly half. Very on-brand.',
+  law:'Law school. Three years, one bar exam, and the second most common line on a Congress résumé: about 182 members practiced law.',
+  biz:'A business! Congress loves a founder story. At least 163 members ran one.',
+  staff:'Fetching coffee for a member of Congress. Laugh all you want: at least 91 members started as staff.',
+  mayor:'Mayor. Ribbon cuttings, potholes, a giant pair of scissors. 38 members of the 2025 Congress were mayors.',
+  union:'Organizing your coworkers. Respect. Only 5 House members list it, so the game gives you 1 point. I make the game rules, not the real ones.',
+  corps:'AmeriCorps. A good deed, and 1 point, because only 3 members of the 2025 Congress did it. Coo.'};
 const pts=k=>Math.max(1,Math.round(PTS[k][2]/SEATS2*100)),plus=k=>PTS[k][2]+(k==='staff'||k==='biz'?'+':'');
-const CAST=[{name:'Maya',by:1992,look:{skin:1,hair:2,hc:0,fit:2,oc:1,extra:0,face:0},bio:'Just finished college. Nothing on her résumé yet.',start:[],seat:'B001248',order:['corps','union','staff','mayor','leg']},
-  {name:'Dan',by:1976,look:{skin:3,hair:0,hc:0,fit:0,oc:3,extra:1,face:1},bio:'A lawyer in Dallas.',start:['law'],seat:'J000126',order:['biz','mayor','staff','corps','union','leg']},
-  {name:'Rosa',by:1959,look:{skin:2,hair:4,hc:5,fit:1,oc:4,extra:3,face:0},bio:'A state legislator who runs a family business.',start:['leg','biz'],seat:'R000395',order:['law','corps','mayor','union','staff']}];
+const CAST=[{name:'Maya',by:1992,look:{skin:1,hair:2,hc:0,fit:2,oc:1,extra:0,face:0},bio:'Just finished college. Nothing on her résumé yet.',ch:'The newcomer',start:[],seat:'B001248',order:['corps','union','staff','mayor','leg']},
+  {name:'Dan',by:1976,look:{skin:3,hair:0,hc:0,fit:0,oc:3,extra:1,face:1},bio:'A lawyer in Dallas.',ch:'The lawyer',start:['law'],seat:'J000126',order:['biz','mayor','staff','corps','union','leg']},
+  {name:'Rosa',by:1959,look:{skin:2,hair:4,hc:5,fit:1,oc:4,extra:3,face:0},bio:'A state legislator who runs a family business.',ch:'The veteran',start:['leg','biz'],seat:'R000395',order:['law','corps','mayor','union','staff']}];
 const ICO={leg:['.....#.....','....###....','...#####...','..#######..','.#########.','###########','.#.#.#.#.#.','.#.#.#.#.#.','.#.#.#.#.#.','###########','###########'],
   law:['.....#.....','.#########.','.#...#...#.','#.#..#..#.#','#.#..#..#.#','###..#..###','.....#.....','.....#.....','.....#.....','...#####...','..#######..'],
   biz:['###########','#.#.#.#.#.#','###########','.#########.','.#.......#.','.#.##.##.#.','.#.##.##.#.','.#.......#.','.#..###..#.','.#..#.#..#.','###########'],
@@ -322,19 +347,26 @@ const icon=k=>`<svg class="gico" viewBox="0 0 11 11" aria-hidden="true">${ICO[k]
 let ME=null,RES=[];
 const score=()=>RES.reduce((a,k)=>a+pts(k),0);
 const rec2=()=>{const s=score();E('grec').innerHTML=`<div class="grl"><span>Résumé</span><b>${s} of ${READY}${s>=READY?' · ready':''}</b></div><div class="gmeter" role="img" aria-label="${s} of ${READY} points"><i style="width:${Math.min(100,s/READY*100)}%"></i></div><div class="gric">${RES.map(k=>`<span title="${PTS[k][1]} +${pts(k)}" aria-label="${PTS[k][1]}">${icon(k)}</span>`).join('')}</div>`};
-const short=m=>m.name.replace(/\.$/,'');
-function castPick(){return new Promise(res=>{G.mode='blank';G.dirty=true;
-  over(`<div class="gcast"><div class="gwhy"><h2>A seat opens only when someone leaves.</h2><p>Pick a character, build a résumé, and wait for the seat to open.</p></div>
-    <div class="gcards">${CAST.map((p,i)=>`<button class="gpc" data-i="${i}"><canvas data-cast="${i}" aria-hidden="true"></canvas><b>${p.name}, ${2017-p.by}</b><span>${p.bio}</span></button>`).join('')}</div></div>`,'cast');
-  const by0=C.by;document.querySelectorAll('#gover canvas[data-cast]').forEach(cv=>{const p=CAST[+cv.dataset.cast];C.by=p.by;drawSp(cv,charSp({...C,...p.look,by:p.by}),5,false)});C.by=by0;
-  E('gover').onclick=e=>{const b=e.target.closest('[data-i]');if(b)res(+b.dataset.i)}})}
-function choose(r,yr){return new Promise(res=>{const left=ME.order.filter(k=>!RES.includes(k)),opts=left.slice(0,3),s=score();
-  over(`<div class="gch"><p class="gchq">${yr}. The next election is in ${yr+1}. What will ${ME.name} do for two years?</p>
-    <div class="gopts" style="--n:${opts.length}">${opts.map(k=>`<button class="gopt" data-k="${k}">${icon(k)}<b>${PTS[k][0]}</b><small class="gpv">+${pts(k)} point${pts(k)>1?"s":""}</small></button>`).join('')}</div>
-    <p class="gchn">${s} of ${READY} points so far. The more members share a background, the more points it is worth.</p></div>`,'choose');
+const short=m=>m.name.replace(/\.$/,''),sur=m=>m.name.replace(/,? (Jr|Sr|II|III|IV)\.?$/,'').split(' ').pop(); /* surname for Quorum's chattier lines */
+/* Chapters (Sydney, Dec 1): the game is linear. Everyone plays Maya, then Dan, then Rosa, each as a chapter, so the point
+   (when the seat opens matters more than the résumé) comes from comparing the three. CH is the next chapter, OUT what each one ended with. */
+let CH=0,OUT=[];
+/* Election-day and still-there lines, one per election, so the wait doesn't repeat itself. Ages and counts are real. */
+const VOTE=[y=>`${y}. Election day. I brought snacks.`,y=>`${y}. Election day again. Fingers crossed. Well, toes.`,y=>`${y}. Third election. I've started a nest.`,y=>`${y}. Last one in this game. Big day.`];
+const KEPT=[(n,s)=>`${n} won again. Seat's still taken. Pull up a ledge.`,(n,s)=>`Still ${n}. In Congress since ${s}. Patience is a résumé line too. It isn't. But it should be.`,
+  (n,s,c)=>`${n} again. Fun fact: ${n75(c)} members are now 75 or older, up from ${n75(115)} in 2017.`,(n,s)=>`Still ${n}. I've stopped buying calendars.`];
+const track=cur=>`<ol class="gtrack" aria-label="Chapters">${CAST.map((p,i)=>`<li class="${OUT[i]?'done':''}${i===cur?' cur':''}"><b>${i+1}</b>${p.name}${OUT[i]?` <span>${ENDS[OUT[i].end]}</span>`:''}</li>`).join('')}</ol>`;
+function chapterCard(ci){return new Promise(res=>{G.mode='blank';G.dirty=true;const p=CAST[ci];
+  over(`<div class="gcast gchap">${track(ci)}<span class="mono">Chapter ${ci+1} of 3</span><h2>${p.ch}</h2><canvas data-cast="${ci}" aria-hidden="true"></canvas><p><b>${p.name}, ${2017-p.by}.</b> ${p.bio}</p><button class="pbtn" data-act="go">Begin chapter ${ci+1}</button></div>`,'cast');
+  const by0=C.by,cv=document.querySelector('#gover canvas[data-cast]');C.by=p.by;drawSp(cv,charSp({...C,...p.look,by:p.by}),5,false);C.by=by0;
+  E('gover').onclick=e=>{if(e.target.closest('[data-act=go]'))res()}})}
+function choose(r,yr,note){return new Promise(res=>{const left=ME.order.filter(k=>!RES.includes(k)),opts=left.slice(0,3),s=score();
+  over(`<div class="gch">${note?`<p class="gnote">${note}</p>`:''}<p class="gchq">Two years until ${yr+1}. What's ${ME.name}'s move?</p>
+    <div class="gopts" style="--n:${opts.length}">${opts.map((k,j)=>`<button class="gopt" data-k="${k}" style="--cc:${CC[k]};--j:${j}">${icon(k)}<b>${PTS[k][0]}</b><small class="gpv">+${pts(k)} point${pts(k)>1?"s":""}</small></button>`).join('')}</div>
+    <p class="gchn">${s} of ${READY} points. Common backgrounds in Congress score more.</p></div>`,'choose');
   const o=E('gover');o.onclick=e=>{const b=e.target.closest('[data-k]');if(b&&!o.dataset.done){o.dataset.done=1;const k=b.dataset.k;RES.push(k);rec2();
-      b.classList.add('on');o.querySelector('.gopts').classList.add('shown');o.querySelectorAll('.gopt').forEach(x=>{if(x!==b)x.classList.add('gdim')});
-      o.querySelector('.gchn').outerHTML=`<div class="gfact"><p class="gpts">+${pts(k)} point${pts(k)>1?"s":""}</p><p>${PTS[k][3]}</p><button class="pbtn" data-next="1">${score()>=READY&&s<READY?'Ready. Keep going':'Keep going'}</button></div>`;o.querySelector('[data-next]').focus({preventScroll:true});return}
+      b.classList.add('on');o.querySelector('.gopts').classList.add('shown');burst(b,[CC[k],'#f7f0df',getComputedStyle(E('gs')).getPropertyValue('--pc')]);o.querySelectorAll('.gopt').forEach(x=>{if(x!==b)x.classList.add('gdim')});
+      o.querySelector('.gchn').outerHTML=`<div class="gfact"><p class="gpts">+${pts(k)} point${pts(k)>1?"s":""}</p><p class="gquip"><b>Quorum</b>${QUIP[k]}</p>${REAL[k]?`<a class="glink greal" href="${REAL[k][0]}" target="_blank" rel="noopener">${REAL[k][1]} ↗</a>`:''}<button class="pbtn" data-next="1">${score()>=READY&&s<READY?'Ready. On to the election':'On to the election'} →</button></div>`;o.querySelector('[data-next]').focus({preventScroll:true});return}
     if(e.target.closest('[data-next]')){delete o.dataset.done;res()}}})}
 const pair=(c,m,label)=>`<div class="gpair"><figure>${fyou()}<figcaption>${ME.name}<b>${page(c)}</b></figcaption></figure><figure>${fmem(m[0],m[1],12)}<figcaption>${label}<b>${m[2]}</b></figcaption></figure></div>`;
 function result2(c,m,r){return new Promise(res=>{const g=DB.game[m.bg],y=startYear(c)-1,open=g[2]===c,now=inC[c].get(m.bg);
@@ -342,20 +374,42 @@ function result2(c,m,r){return new Promise(res=>{const g=DB.game[m.bg],y=startYe
     ${open?`<p>${short(m)} ${g[4]?'moved to the Senate':'is no longer in the House'} after ${startYear(c)-g[0]} years.</p>`:`<p>${short(m)} kept the seat in the ${y} election.</p>${pair(c,[m.bg,m.by,now[8]],short(m))}<p class="gsm">${short(m)} has been in Congress since ${g[0]}.</p>`}
     <button class="pbtn" data-act="go">${open?'See what happens':r===3?'Walk on':'Keep walking'}</button></div>`,'res');
   E('gover').onclick=e=>{if(e.target.closest('[data-act=go]'))res()}})}
+/* End cards are pictures first (Sydney, Dec 1: "so dull and text heavy"): the four elections as a strip of dots (kept / opened), the score as a bar with the 75 line, the character in their colors. */
+const strip=m=>{const g=DB.game[m.bg];return `<ol class="gstrip" aria-label="The four elections">${PC.map(c=>{const y=startYear(c)-1,o=g[2]===c,af=g[2]&&c>g[2];return `<li class="${o?'open':af?'na':'kept'}"><i aria-hidden="true"></i><span>${y}</span><small>${o?'Opened':af?'':'Kept'}</small></li>`}).join('')}</ol>`};
+const sbar=s=>{const mx=Math.max(100,s);return `<div class="gsbar" role="img" aria-label="${s} points, ${READY} needed"><div><i style="--w:${s/mx*100}%"></i><em style="left:${READY/mx*100}%"><span>${READY}</span></em></div><b>${s}</b></div>`};
+const pathsOf=ci=>{const e=[];(function w(n){if(n.kids)n.kids.forEach(w);else e.push(n.end)})(tdata(ci).root);return e};
+const castCv=(ci,cell=4)=>{const p=CAST[ci],by0=C.by;C.by=p.by;document.querySelectorAll(`#gover canvas[data-cast="${ci}"]`).forEach(cv=>drawSp(cv,charSp({...C,...p.look,by:p.by}),cell,false));C.by=by0};
 function ending(m,out){const g=DB.game[m.bg],s=score(),ready=s>=READY,su=out&&g[3]&&inC[out].get(g[3]);
-  const yr=out?startYear(out)-1:2024,now=inC[119].get(m.bg);
+  const yr=out?startYear(out)-1:2024,now=inC[119].get(m.bg),end=out?(ready?'in':'early'):'closed';
   const head=out?(ready?'You got in.':'The door opened too early.'):'Still closed.';
   const who=su?`${su[1]}, ${su[8]},`:'';
   const why=out?(ready?`${short(m)}'s seat opened in ${yr}, and ${ME.name} had ${s} points, past the game's ${READY}.`:`${short(m)}'s seat opened in ${yr}, when ${ME.name} had ${s} of the game's ${READY} points.`)+(su?` In real life, ${who} took it.`:'')
     :`${ME.name} had ${s} of the game's ${READY} points, but ${short(m)}, ${now?now[8]:''}, has held the seat since ${g[0]} and was still there in 2025.`;
   const ci=CAST.indexOf(ME),key=ci+':'+RES.slice(ME.start.length).join(','),seen=played();if(!seen.includes(key)){seen.push(key);try{localStorage.setItem('wyt-paths',JSON.stringify(seen))}catch(e){}}
   const ends=[];(function walk(nd){if(nd.kids)nd.kids.forEach(walk);else ends.push(nd.end)})(tdata(ci).root);
-  const same=ends.every(x=>x===ends[0])?` Every one of ${ME.name}'s ${ends.length} paths ends this way.`:'';
-  over(`<div class="gend"><h2>${head}</h2><p>${why}${same}</p>
-    <div class="prow"><button class="pbtn" data-act="again">Play again</button><button data-act="tree">See every path</button></div>
-    <div class="glinks"><button class="glink" data-act="rules">How the game works</button><button class="glink" data-act="explore">Explore the chamber</button></div></div>`,'end');
-  LAST=[m,out];
-  E('gover').onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='explore')return showView('explore');if(a==='rules')return rules();if(a==='tree')return tree(CAST.indexOf(ME));if(a==='again')return play({})}}
+  const N=ends.length,nin=ends.filter(x=>x==='in').length;
+  const take=nin===0?(ends.every(x=>x==='closed')?`No choice could have changed this. On all ${N} of ${ME.name}'s paths, the seat never opened.`:`No choice could have changed this. All ${N} of ${ME.name}'s paths end with the seat opening too early.`)
+    :`Here the choices mattered: ${ME.name} gets in on ${nin} of ${N} paths, because the seat opened when ${ME.name} could be ready.`;
+  OUT[ci]={end,yr:out?yr:0,age:out?yr-ME.by:0,s,nin,N};if(CH<=ci)CH=ci+1;
+  const nx=ci<2?`<button class="pbtn" data-act="next">Chapter ${ci+2}: ${CAST[ci+1].name} →</button>`:`<button class="pbtn" data-act="final">What the three chapters show →</button>`;
+  const line=out?(ready?`Seat opened in ${yr}. You were ready.`:`Seat opened in ${yr}. You had ${s} of ${READY}.`)+(su?` It went to ${su[1]}, ${su[8]}.`:''):`${sur(m)} was still there in 2025.`;
+  const tk=nin===0?`All ${N} paths end this way.`:`${nin} of ${N} paths get in.`;
+  over(`<div class="gend gend2">${track(ci)}<div class="ghero"><canvas data-cast="${ci}" aria-hidden="true"></canvas><div><h2>${head}</h2><p class="gline">${line}</p></div></div>
+    <div class="gvis">${strip(m)}${sbar(s)}</div><p class="gtk">${tk}</p>
+    ${nx}<button class="glink" data-act="tree">Could any choice have changed this? See every path</button>
+    <div class="glinks"><button class="glink" data-act="doit">What you can do off the screen</button><button class="glink" data-act="again">Replay this chapter</button><button class="glink" data-act="rules">How the game works</button></div></div>`,'end');
+  castCv(ci,5);LAST=[m,out];if(end==='in')setTimeout(()=>burst(E('gover').querySelector('h2'),[...GR.flat(),'#f7f0df'],90,true),250);
+  E('gover').onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='rules')return rules();if(a==='doit')return showView('doit');if(a==='tree')return tree(ci);if(a==='again')return play({cast:ci});if(a==='next')return play({cast:ci+1});if(a==='final')return finale()}}
+/* After chapter 3: the three outcomes side by side, then the one thing they show. Ages and years are from the real seats. */
+function finale(){const cards=CAST.map((p,i)=>{const o=OUT[i],m=M115.find(x=>x.bg===p.seat),e=pathsOf(i),k=e.filter(x=>x==='in').length,c=GR[gi(p.by)];
+    return `<li class="gfc ${o?o.end:''}" style="--c1:${c[0]};--c2:${c[1]}"><canvas data-cast="${i}" aria-hidden="true"></canvas><b>${p.name}, ${2017-p.by}</b><span class="gfend">${o?ENDS[o.end]:'Not played'}</span>${strip(m)}<small>${k} of ${e.length} paths get in</small></li>`}).join('');
+  over(`<div class="gend gfin2"><h2>Three people. Three seats.</h2><ol class="gfcards">${cards}</ol>
+    <p class="gtk">One of three could get in. A House seat opens only when its member leaves.</p>
+    <button class="pbtn" data-act="doit">You don't need a seat to start →</button>
+    <div class="glinks"><button class="glink" data-act="tree">See every path</button><button class="glink" data-act="restart">Play again</button><button class="glink" data-act="explore">Explore the chamber</button></div></div>`,'end');
+  [0,1,2].forEach(i=>castCv(i,4));
+  LAST=null;
+  E('gover').onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='explore')return showView('explore');if(a==='doit')return showView('doit');if(a==='tree')return tree(1);if(a==='restart'){CH=0;OUT=[];return play({cast:0})}}}
 /* ---- Story tree (Sydney, Nov 17): every choice and ending for all three characters, as a map you can drag and zoom.
    Built from the same rules the game uses (the three options offered are the first three left in each character's list), so it is exact, not a sketch. ---- */
 let LAST=null;
@@ -406,32 +460,32 @@ function tree(ci){
     if(pts2.size===2){vel.x=vel.y=0;const[a,b]=[...pts2.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(last){zoom(d/last,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);Object.assign(V,T)}last=d}});
   const up=e=>{pts2.delete(e.pointerId);last=null;if(!pts2.size){drag=false;if(calm||performance.now()-lm[2]>80)vel.x=vel.y=0}};sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
   sv.addEventListener('wheel',e=>{e.preventDefault();const r=sv.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0022),e.clientX-r.left,e.clientY-r.top)},{passive:false});
-  o.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.act==='back')return ending(...LAST);if(b.dataset.b)return band(b.dataset.b==='all'?'all':+b.dataset.b);if(b.dataset.z){const r=sv.getBoundingClientRect();zoom(b.dataset.z>0?1.4:1/1.4,r.width/2,r.height/2)}}}
+  o.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.act==='back')return LAST?ending(...LAST):finale();if(b.dataset.b)return band(b.dataset.b==='all'?'all':+b.dataset.b);if(b.dataset.z){const r=sv.getBoundingClientRect();zoom(b.dataset.z>0?1.4:1/1.4,r.width/2,r.height/2)}}}
 /* Leave game: back to the title screen from anywhere in a run (play() bumps G.run, which stops the old run's dialogue and walks) */
 document.addEventListener('click',e=>{if(e.target.closest('#gquit'))play('title')});
 async function play(mode){
   const run=++G.run,ok=async p=>{const v=await p;if(run!==G.run)throw 0;return v};
   try{
     scene(0);setWx(0);hideDlg();E('ghud').hidden=true;E('gs').classList.remove('play');RES=[];E('grec').innerHTML='';G.cv=[];G.lit=null;G.side=false;Object.assign(G,{char:false,bird:false,walk:false,talk:false,vote:null});
-    if(mode==='title'||!mode){await ok(titleScene())}
-    const ci=mode&&mode.cast!=null?mode.cast:await ok(castPick());ME=CAST[ci];Object.assign(C,ME.look,{name:ME.name,by:ME.by});tint();
+    let ci=mode&&mode.cast!=null?mode.cast:null,fromTitle=ci==null;if(fromTitle)ci=await ok(titleScene());
+    if(!(fromTitle&&ci===0))await ok(chapterCard(ci));ME=CAST[ci];Object.assign(C,ME.look,{name:ME.name,by:ME.by});tint();
     const m=M115.find(x=>x.bg===ME.seat),g=DB.game[m.bg];
     unover();Object.assign(G,{mode:'world',char:true,bird:true});E('gs').classList.add('play');E('ghud').hidden=false;setYear(2017);sew();
     RES=[...ME.start];rec2();
-    await ok(q(`Coo. I'm Quorum. I live on the Capitol roof.`));
-    await ok(q(`You're ${ME.name}, ${2017-ME.by}. You want to represent ${g[1]} in the House.`));
-    await ok(q(`That seat belongs to ${short(m)}, ${m.yrs}, in Congress since ${g[0]}. Each district has just one seat in the House.`));
-    await ok(q(`You could run against ${short(m)}, but members who run again rarely lose. So in this game, you wait for the seat to open.`));
-    await ok(q(`Nobody knows when that will be. So build your résumé while you wait.`));
-    await ok(q(`Here's the game rule: you get in if the seat opens and you have ${READY} points. You have ${score()}.`,["Let's go"]));
-    let out=0;
+    const mine=ME.start.length?` ${ME.name} starts with ${score()} points.`:'';
+    if(ci===0){
+      await ok(q(`Coo. I'm Quorum. I live on the Capitol roof, and I see everything.`));
+      await ok(q(`You're ${ME.name}, ${2017-ME.by}, and you want ${g[1]}'s seat in the House. Small problem: ${short(m)}, ${m.yrs}, has held it since ${g[0]}.`));
+      await ok(q(`You could run against ${short(m)}, but members who run again rarely lose. So we wait for the seat to open. Meanwhile, build a résumé: ${READY} points and you're ready.`,["Let's go"]));
+    }else await ok(q(`Coo, a new face. You're ${ME.name}, ${2017-ME.by}, and you want ${g[1]}'s seat, held by ${short(m)}, ${m.yrs}, since ${g[0]}.${mine} Same rules.`,["Let's go"]));
+    let out=0,note='';
     for(let r=0;r<4;r++){const c=PC[r],y=startYear(c)-1,yr=2017+2*r;
-      hideDlg();if(ME.order.some(k=>!RES.includes(k))){await ok(choose(r,yr));unover()}
-      scene(r+1);await ok(walk(STOP.e[r],y));
-      await ok(q(`${y}. Election day. Will ${short(m)} keep the seat?`,[`Hold the ${y} election`]));
-      hideDlg();G.vote={r,t0:performance.now()};await ok(sleep(1500));G.vote=null;setYear(startYear(c));
-      await ok(result2(c,m,r));unover();
-      if(g[2]===c){out=c;break}
+      hideDlg();if(ME.order.some(k=>!RES.includes(k))){await ok(choose(r,yr,note));unover()}
+      scene(r+1);const w=walk(STOP.e[r],y);await ok(blurt(VOTE[r](y),1100));await ok(w);
+      hideDlg();G.vote={r,t0:performance.now()};await ok(sleep(1300));G.vote=null;setYear(startYear(c));
+      if(g[2]===c){await ok(result2(c,m,r));unover();out=c;break}
+      await ok(blurt(KEPT[r](sur(m),g[0],c),2000));
+      note=`${y}: ${sur(m)} kept the seat.`;
     }
     hideDlg();scene(0);await ok(walk(STOP.cap));E('ghud').hidden=true;ending(m,out);
   }catch(e){if(e!==0)throw e}

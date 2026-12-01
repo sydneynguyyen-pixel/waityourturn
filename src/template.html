@@ -1,3 +1,5 @@
+<!doctype html>
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Oldest Congress</title>
@@ -1162,6 +1164,192 @@ body.stitch #explore{margin-top:0;padding-top:12svh}
 .xlist li span{display:block;font-size:13px;color:#aeb0b2}
 .xlist li[aria-selected="true"],.xlist li[data-i]:hover{background:rgba(244,241,232,.14)}
 .xlist li.none{cursor:default;color:#aeb0b2}
+/* Round 44 (Dec 1): the timeline slider gets a mark on the track for each Congress, year labels centered under the knob's stops, the current year bright, and a one-time nudge of the knob when Explore first appears */
+body.stitch .scrub{position:relative}
+body.stitch .ticks{position:relative;display:block;height:26px;margin-top:2px}
+body.stitch .ticks span{position:absolute;top:0;left:calc(8px + var(--f)*(100% - 16px));transform:translateX(-50%);color:rgba(var(--ik),.55);transition:color .3s;padding:0 6px}
+body.stitch .ticks span::before{content:"";position:absolute;left:50%;top:-21px;width:1px;height:9px;margin-left:-.5px;background:rgba(var(--ik),.55)}
+body.stitch .ticks span.on{color:var(--ink);font-weight:500}body.stitch .ticks span.on::before{background:var(--ink)}
+body.stitch .ticks span:hover{color:var(--ink)}
+@keyframes nudge{0%,100%{transform:translateX(0)}30%{transform:translateX(-14px)}55%{transform:translateX(3px)}75%{transform:translateX(-4px)}}
+body.stitch .scrub.nudge input[type=range]::-webkit-slider-thumb{animation:nudge 1.1s ease-in-out 2}
+body.stitch .scrub.nudge input[type=range]::-moz-range-thumb{animation:nudge 1.1s ease-in-out 2}
+@media (prefers-reduced-motion:reduce){body.stitch .scrub.nudge input[type=range]::-webkit-slider-thumb,body.stitch .scrub.nudge input[type=range]::-moz-range-thumb{animation:none}}
+body.stitch svg.vis#seatcard{height:132px;width:100%}body.stitch svg.vis#seatcard text.gl{font:400 11px "IBM Plex Mono",monospace}body.stitch svg.vis#seatcard text.lab{font:400 8.5px Archivo,sans-serif;fill:rgba(var(--ik),.7)}
+/* Your move (Dec 1, redesigned): a bright sheet that rises over the dark story, with one colored card per kind of action and big buttons */
+#doit{position:relative;z-index:2;padding:12svh 0 0}
+#doit .dosheet{--dk:#141820;max-width:none;margin:0;padding:clamp(48px,8vw,112px) clamp(16px,6vw,96px) clamp(56px,8vw,112px);border-radius:40px 40px 0 0;color:var(--dk);
+  background:radial-gradient(60% 50% at 8% 0%,#ffe9a8 0,#0000 70%),radial-gradient(55% 45% at 95% 8%,#c9e6ff 0,#0000 70%),radial-gradient(60% 60% at 70% 100%,#ffd3e6 0,#0000 70%),radial-gradient(50% 50% at 10% 95%,#cff5dd 0,#0000 70%),#fbf8f1;
+  box-shadow:0 -30px 80px rgba(0,0,0,.35)}
+#doit .doeye{margin:0 0 16px;font:500 15px/1 var(--display);letter-spacing:.02em;color:rgba(20,24,32,.6)}
+#doit .dotitle{margin:0;max-width:14ch;font:400 clamp(48px,8vw,112px)/.95 var(--serif);letter-spacing:-.02em;color:var(--dk);text-shadow:none}
+#doit .dolede{margin:28px 0 56px;max-width:42ch;font:400 clamp(18px,1.8vw,22px)/1.45 var(--display);color:rgba(20,24,32,.78);text-shadow:none}
+#doit .dogrid{display:grid;grid-template-columns:1fr;gap:20px}
+@media (min-width:760px){#doit .dogrid{grid-template-columns:repeat(2,1fr)}}
+#doit .dog{position:relative;display:grid;align-content:start;gap:10px;padding:28px 24px 24px;border-radius:28px;color:var(--dk);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 18px 40px -24px rgba(20,24,32,.45)}
+#doit .dog.g1{background:linear-gradient(145deg,#9ef0d2,#d9f7a8)}
+#doit .dog.g2{background:linear-gradient(145deg,#ffb27a,#ffe58a)}
+#doit .dog.g3{background:linear-gradient(145deg,#b7a8ff,#a9dcff)}
+#doit .dog.g4{background:linear-gradient(145deg,#ff9cc6,#ffd0e6)}
+#doit .donum{font:500 14px/1 "IBM Plex Mono",monospace;color:rgba(20,24,32,.55)}
+#doit .dog h3{margin:0;font:400 clamp(30px,3vw,40px)/1.05 var(--serif);color:var(--dk)}
+#doit .dog>p{margin:0 0 8px;font:400 16px/1.4 var(--display);color:rgba(20,24,32,.72)}
+#doit .dobtns{display:grid;gap:10px}
+#doit .dobtn{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 14px 14px 20px;border-radius:999px;background:rgba(255,255,255,.82);color:var(--dk);text-decoration:none;
+  box-shadow:0 1px 0 #fff inset,0 6px 16px -10px rgba(20,24,32,.5);transition:background .25s,color .25s,translate .25s,box-shadow .25s}
+#doit .dobtn span{display:grid;gap:2px;min-width:0}#doit .dobtn b{font:600 16px/1.25 var(--display)}#doit .dobtn small{font:400 13px/1.2 var(--display);color:rgba(20,24,32,.6);transition:color .25s}
+#doit .dobtn i{flex:0 0 38px;height:38px;display:grid;place-items:center;border-radius:50%;background:var(--dk);color:#fff;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+#doit .dobtn i svg{width:16px;height:16px}
+#doit .dobtn:hover,#doit .dobtn:focus-visible{background:var(--dk);color:#fff;translate:0 -2px;box-shadow:0 12px 24px -12px rgba(20,24,32,.7)}
+#doit .dobtn:hover small,#doit .dobtn:focus-visible small{color:rgba(255,255,255,.7)}
+#doit .dobtn:hover i,#doit .dobtn:focus-visible i{background:#fff;color:var(--dk);transform:rotate(45deg) scale(1.08)}
+#doit .dobtn:focus-visible{outline:3px solid var(--dk);outline-offset:3px}
+#doit .donote{margin:32px 0 0;max-width:70ch;font:400 14px/1.45 var(--display);color:rgba(20,24,32,.6)}
+@media (max-width:640px){#doit .dosheet{border-radius:28px 28px 0 0}#doit .dog{padding:22px 16px 16px;border-radius:22px}#doit .dobtn{padding:12px 10px 12px 16px}}
+@media (prefers-reduced-motion:no-preference){
+  #doit:not(.in) .dog{opacity:0;translate:0 32px}#doit .dog{transition:opacity .9s,translate .9s cubic-bezier(.2,.7,.2,1)}#doit.in .dog:nth-child(2){transition-delay:.1s}#doit.in .dog:nth-child(3){transition-delay:.2s}#doit.in .dog:nth-child(4){transition-delay:.3s}
+  #doit:not(.in) .dosheet{translate:0 60px}#doit .dosheet{transition:translate 1.1s cubic-bezier(.2,.7,.2,1)}}
+/* Age question rebuilt (Dec 1, Sydney: "hella ugly"): one sentence to fill in, a four-step age ladder that lights up, one button into the game */
+#ask{gap:0;padding:12svh 16px}
+#ask .aform{display:flex;align-items:baseline;justify-content:center;gap:.35em;flex-wrap:wrap;margin:40px 0 0;font:400 clamp(30px,4vw,52px)/1.1 var(--serif)}
+#ask .aform label{color:rgba(244,241,232,.75)}
+#ask .afield{position:relative;display:inline-flex;align-items:center;gap:10px;border-bottom:2px solid rgba(244,241,232,.55);padding:0 0 6px;transition:border-color .2s}
+#ask .afield:focus-within{border-color:#f4f1e8}
+#ask input{width:4.2ch;padding:0;border:0;border-radius:0;background:none;box-shadow:none!important;font:400 1em/1 var(--serif);color:#f4f1e8;text-align:left}
+#ask input:focus{background:none}#ask input::placeholder{color:rgba(244,241,232,.3);font-size:1em}
+#ask .ago{all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#f4f1e8;color:#10151b;align-self:center;transition:transform .25s,background .2s}
+#ask .ago svg{width:18px;height:18px}#ask .ago:hover{background:#fff;transform:translateX(3px)}#ask .ago:focus-visible{outline:2px solid #f4f1e8;outline-offset:3px}
+#ask .aladder{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:min(820px,100%);text-shadow:none}
+#ask .aladder li{display:grid;gap:6px;justify-items:center;padding:22px 12px 18px;border-radius:22px;border:1px solid rgba(244,241,232,.22);background:rgba(12,16,22,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .5s,border-color .5s,color .5s,translate .5s}
+#ask .aladder b{font:400 clamp(40px,5vw,64px)/1 var(--serif);color:#f4f1e8;transition:color .5s}
+#ask .aladder span{font:500 15px/1.3 var(--display);color:rgba(244,241,232,.8)}
+#ask .aladder em{min-height:1.3em;font:400 14px/1.3 var(--display);font-style:normal;color:rgba(244,241,232,.6)}
+#ask .aladder li.on{border-color:transparent;color:#10151b;translate:0 -4px}
+#ask .aladder li.on:nth-child(1){background:linear-gradient(145deg,#9ef0d2,#d9f7a8)}#ask .aladder li.on:nth-child(2){background:linear-gradient(145deg,#ffb27a,#ffe58a)}
+#ask .aladder li.on:nth-child(3){background:linear-gradient(145deg,#b7a8ff,#a9dcff)}#ask .aladder li.on:nth-child(4){background:linear-gradient(145deg,#ff9cc6,#ffd0e6)}
+#ask .aladder li.on b,#ask .aladder li.on span{color:#10151b}#ask .aladder li.on em{color:rgba(16,21,27,.7);font-weight:600}
+#ask .anote{margin:20px 0 0;max-width:52ch}
+#ask .abridge{all:unset;box-sizing:border-box;cursor:pointer;margin:56px 0 0;padding:16px 28px;border-radius:999px;background:#f4f1e8;color:#10151b;font:500 17px/1.3 var(--display);text-shadow:none;transition:background .2s,translate .2s}
+#ask .abridge:hover{background:#fff;translate:0 -2px}#ask .abridge:focus-visible{outline:2px solid #f4f1e8;outline-offset:3px}
+@media (max-width:640px){#ask .aladder{grid-template-columns:repeat(2,1fr)}#ask .aform{font-size:30px}}
+@media (prefers-reduced-motion:no-preference){#ask:not(.in)>.aladder{opacity:0;translate:0 28px}#ask>.aladder{transition:opacity 1s ease .4s,translate 1s cubic-bezier(.2,.7,.2,1) .4s}}
+body.onlight :is(#logo-a,#infob,#menub,#rail){filter:invert(1) hue-rotate(180deg);transition:filter .3s}
+/* Round 45 (Dec 1, Sydney): the game is a rounded window on the page, not a full-bleed backdrop. It rises and settles in as it arrives instead of feathering its top edge. */
+body.stitch #v-play{padding:24px 0}
+body.stitch #v-play .gs{width:min(calc(100vw - 64px),1440px);margin:0 0 0 calc(50% - min(50vw - 32px,720px));transform:scale(calc(.94 + .06*var(--gp,1)));height:calc(100svh - 48px);border-radius:28px;-webkit-mask-image:none;mask-image:none;box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.22)}
+body.stitch #v-play .gs::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);pointer-events:none;z-index:20}
+@media (max-width:760px){body.stitch #v-play{padding:12px 0}body.stitch #v-play .gs{width:calc(100vw - 24px);margin-left:calc(50% - 50vw + 12px);height:calc(100svh - 24px);border-radius:20px}}
+@media (prefers-reduced-motion:reduce){body.stitch #v-play .gs{transform:none}}
+/* Round 46 (Dec 1, Sydney): her chalk photo ("Democracy needs your courage") fills the empty space beside the Your move title */
+#doit .dohead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:center}
+#doit .dophoto{margin:0 0 56px;justify-self:end;width:100%;max-width:560px}
+#doit .dophoto img{display:block;width:100%;height:auto;border-radius:24px;box-shadow:0 24px 60px rgba(20,24,32,.22);rotate:1.5deg}
+#doit .dophoto figcaption{margin-top:12px;text-align:right;font:400 13px var(--display);color:rgba(20,24,32,.5)}
+@media (max-width:900px){#doit .dohead{grid-template-columns:1fr;gap:0}#doit .dophoto{justify-self:stretch;max-width:520px;margin:0 0 48px}#doit .dophoto img{rotate:0deg;border-radius:20px}#doit .dophoto figcaption{text-align:left}}
+@media (prefers-reduced-motion:no-preference){#doit:not(.in) .dophoto img{opacity:0;translate:0 24px}#doit .dophoto img{transition:opacity 1s .2s,translate 1s .2s cubic-bezier(.2,.7,.2,1)}}
+/* Round 47 (Dec 1, Sydney): the chalk photo fades from its top-right corner into typed characters, then into the page; each Your move card gets a small typed-character picture */
+#doit .dophoto img{rotate:0deg!important;border-radius:0;box-shadow:none}
+#doit .dopic{position:relative;aspect-ratio:1180/960;border-radius:24px;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 115% 115% at 100% 0,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 115% 115% at 100% 0,#000 50%,transparent 100%)}
+#doit .dopic canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#doit .dopic img{position:relative;-webkit-mask-image:radial-gradient(ellipse 100% 100% at 100% 0,#000 10%,transparent 62%);mask-image:radial-gradient(ellipse 100% 100% at 100% 0,#000 10%,transparent 62%)}
+#doit .dotop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+#doit .doico{margin:0;font:300 13px/1.15 "IBM Plex Mono",monospace;color:rgba(20,24,32,.62);white-space:pre;text-shadow:none;background:none;border:0;padding:0}
+@media (prefers-reduced-motion:no-preference){#doit .dog .doico{transition:translate .5s cubic-bezier(.2,.7,.2,1)}#doit .dog:hover .doico{translate:0 -4px}}
+@media (max-width:640px){#doit .doico{font-size:11px}}
+/* Round 48 (Dec 1, Sydney): the chalk photo fills the sheet's own top-right corner and fades into typed characters toward the text; no caption */
+#doit .dosheet{--pt:clamp(48px,8vw,112px);--px:clamp(16px,6vw,96px);position:relative;overflow:hidden;isolation:isolate}
+#doit .dosheet>*{position:relative;z-index:1}
+#doit .dosheet>.dohead{display:block;position:static}#doit .dohead>div{position:relative;z-index:1}
+#doit .dohead>div{max-width:min(640px,52%)}
+#doit .dosheet .dophoto{position:absolute;z-index:0;top:0;right:0;width:min(58%,820px);max-width:none;margin:0}
+#doit .dopic{border-radius:0;aspect-ratio:1180/960;-webkit-mask-image:radial-gradient(ellipse 100% 100% at 100% 0,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 100% 100% at 100% 0,#000 45%,transparent 100%)}
+#doit .dopic img{-webkit-mask-image:radial-gradient(ellipse 100% 100% at 100% 0,#000 30%,transparent 68%);mask-image:radial-gradient(ellipse 100% 100% at 100% 0,#000 30%,transparent 68%)}
+@media (max-width:900px){#doit .dohead{display:flex;flex-direction:column}#doit .dohead>div{max-width:none}
+  #doit .dosheet .dophoto{position:relative;order:-1;width:auto;margin:calc(-1*var(--pt)) calc(-1*var(--px)) 8px;justify-self:auto}
+  #doit .dopic{-webkit-mask-image:radial-gradient(ellipse 120% 100% at 100% 0,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 120% 100% at 100% 0,#000 40%,transparent 100%)}}
+/* Round 49 (Dec 1, Sydney: "not a list view, more a grid of widgets with images"): links are tiles, two per row, each with a small typed-character picture; an odd last tile spans the row */
+#doit .dobtns{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+#doit .dobtn{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;align-items:start;gap:18px 12px;padding:18px 18px 20px;border-radius:22px;min-height:156px}
+#doit .dobtns .dobtn:last-child:nth-child(odd){grid-column:span 2;min-height:0}
+#doit .dobtn .dopx{grid-area:1/1;margin:0;font:400 12px/1.15 "IBM Plex Mono",monospace;white-space:pre;color:rgba(20,24,32,.7);background:none;border:0;padding:0;text-shadow:none;transition:color .25s}
+#doit .dobtn i{grid-area:1/2;flex:none;width:34px;height:34px}
+#doit .dobtn>span{grid-area:2/1/3/3;align-self:end}
+#doit .dobtn b{font-size:16px;line-height:1.2}
+#doit .dobtn:hover .dopx,#doit .dobtn:focus-visible .dopx{color:rgba(255,255,255,.85)}
+@media (max-width:640px){#doit .dobtns{gap:10px}#doit .dobtn{padding:14px 14px 16px;min-height:140px;gap:14px 8px}#doit .dobtn b{font-size:15px}#doit .dobtn .dopx{font-size:10.5px}}
+/* Round 50 (Dec 1, Sydney: "cant even read the whole thing"): the photo itself stays whole and sharp in the corner with softened left and bottom edges; the typed characters only frame it and fade out into the page */
+#doit .dosheet .dophoto{width:min(66%,940px)}
+#doit .dopic{--f:.8;-webkit-mask-image:none;mask-image:none;overflow:visible}
+#doit .dopic canvas{-webkit-mask-image:radial-gradient(ellipse 100% 100% at 100% 0,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 100% 100% at 100% 0,#000 55%,transparent 100%)}
+#doit .dopic img{position:absolute;top:0;right:0;width:80%;height:auto;-webkit-mask-image:linear-gradient(to right,transparent,#000 12%),linear-gradient(to top,transparent,#000 12%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 12%),linear-gradient(to top,transparent,#000 12%);mask-composite:intersect}
+@media (max-width:900px){#doit .dopic{--f:.86}#doit .dopic img{width:86%}#doit .dopic canvas{-webkit-mask-image:radial-gradient(ellipse 110% 110% at 100% 0,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 110% 110% at 100% 0,#000 55%,transparent 100%)}}
+/* Round 51 (Dec 1, Sydney: "find relevant images on Unsplash so it's not illustrations"): each link tile leads with a photo */
+#doit .dobtn{grid-template-rows:auto auto 1fr;padding:10px 10px 18px;gap:14px 10px;min-height:0;overflow:hidden}
+#doit .dobtn .doimg{grid-area:1/1/2/3;display:block;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:rgba(20,24,32,.08)}
+#doit .dobtn .doimg img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .6s cubic-bezier(.2,.7,.2,1)}
+#doit .dobtn:hover .doimg img,#doit .dobtn:focus-visible .doimg img{scale:1.06}
+#doit .dobtn i{grid-area:1/2/2/3;align-self:start;justify-self:end;margin:10px;position:relative;z-index:1}
+#doit .dobtn>span:not(.doimg){grid-area:2/1/3/3;padding:0 8px;align-self:start}
+#doit .dobtns .dobtn:last-child:nth-child(odd) .doimg{aspect-ratio:32/10}
+@media (max-width:640px){#doit .dobtn{padding:8px 8px 14px}#doit .dobtn>span:not(.doimg){padding:0 6px}#doit .dobtn i{width:30px;height:30px;margin:8px}}
+@media (max-width:900px){#doit .dosheet>.dohead{display:flex;flex-direction:column;align-items:stretch}#doit .dosheet .dophoto{width:auto;margin:calc(-1*var(--pt)) calc(-1*var(--px)) 0 calc(-1*var(--px) + 15%)}}
+/* Find a member gets its own full row on phones (it was squeezed to 60px beside the two buttons) */
+@media(max-width:640px){.xtools>.xfind{flex:1 1 100%}body.stitch .xtools>button,body.stitch .xtools>.wlybtn{flex:1 1 0;text-align:center}}
+/* Footer (Dec 1): the end of the page, inside the bright Your move sheet */
+#doit .sitefoot{margin-top:clamp(56px,8vw,96px);padding-top:32px;border-top:1px solid rgba(20,24,32,.16);color:var(--dk);display:grid;gap:12px}
+#doit .sfmain{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+#doit .sfname{margin:0;display:flex;align-items:center;gap:12px;font:400 clamp(28px,3.2vw,40px)/1 var(--serif);color:var(--dk);text-shadow:none}
+#doit .sflogo{display:inline-flex;color:var(--dk)}#doit .sflogo svg{display:block}#doit .sflogo svg *{fill:currentColor}
+#doit .sflinks{display:flex;flex-wrap:wrap;gap:8px}
+#doit .sfa{all:unset;box-sizing:border-box;cursor:pointer;font:500 15px/1 var(--display);color:var(--dk);padding:11px 18px;border-radius:999px;border:1px solid rgba(20,24,32,.22);transition:background .2s,color .2s,border-color .2s}
+#doit .sfa:hover{background:var(--dk);color:#fff;border-color:var(--dk)}#doit .sfa:focus-visible{outline:3px solid var(--dk);outline-offset:3px}
+#doit .sftop{background:var(--dk);color:#fff;border-color:var(--dk)}#doit .sftop:hover{background:#000}
+#doit .sfcred{margin:8px 0 0;font:400 16px/1.5 var(--display);color:rgba(20,24,32,.78);text-shadow:none;max-width:none}
+#doit .sfsrc{margin:0;font:400 13px/1.5 var(--display);color:rgba(20,24,32,.55);text-shadow:none;max-width:70ch}
+@media (max-width:640px){#doit .sflinks{width:100%}#doit .sfa{flex:1 1 auto;text-align:center}}
+/* the bright sheet runs to the very bottom of the page (the body keeps 32px of bottom padding) */
+/* Footer, take 2 (Sydney: it should be its own full-width band, not part of the bright window, and not that bright) */
+#doit .dosheet{border-radius:40px}
+@media (max-width:640px){#doit .dosheet{border-radius:28px}}
+body.stitch .sitefoot{position:relative;z-index:2;width:100vw;margin:clamp(48px,6vw,80px) 0 -32px calc(50% - 50vw);box-sizing:border-box;padding:48px max(clamp(20px,5vw,64px),calc((100vw - 1200px)/2)) 40px;background:rgba(10,12,16,.82);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-top:1px solid rgba(244,241,232,.14);color:#f4f1e8;display:grid;gap:12px}
+body.stitch .sitefoot .sfmain{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+body.stitch .sitefoot .sfname{margin:0;display:flex;align-items:center;gap:12px;font:400 clamp(24px,2.6vw,32px)/1 var(--serif);color:#f4f1e8;text-shadow:none}
+body.stitch .sitefoot .sflogo{display:inline-flex;color:#f4f1e8}body.stitch .sitefoot .sflogo svg{display:block}body.stitch .sitefoot .sflogo svg *{fill:currentColor}
+body.stitch .sitefoot .sflinks{display:flex;flex-wrap:wrap;gap:8px}
+body.stitch .sitefoot .sfa{all:unset;box-sizing:border-box;cursor:pointer;font:500 14px/1 var(--display);color:#f4f1e8;padding:10px 16px;border-radius:999px;border:1px solid rgba(244,241,232,.28);transition:background .2s,color .2s,border-color .2s}
+body.stitch .sitefoot .sfa:hover{background:#f4f1e8;color:#10151b;border-color:#f4f1e8}body.stitch .sitefoot .sfa:focus-visible{outline:2px solid #f4f1e8;outline-offset:3px}
+body.stitch .sitefoot .sfcred{margin:12px 0 0;font:400 15px/1.5 var(--display);color:rgba(244,241,232,.82);text-shadow:none;max-width:none}
+body.stitch .sitefoot .sfsrc{margin:0;font:400 13px/1.5 var(--display);color:rgba(244,241,232,.55);text-shadow:none;max-width:70ch}
+@media (max-width:640px){body.stitch .sitefoot{padding:36px 16px 32px}body.stitch .sitefoot .sflinks{width:100%}body.stitch .sitefoot .sfa{flex:1 1 auto;text-align:center}}
+
+/* Round 52: menu tidy (Sydney, Dec 1: "anyway to improve menu"). One centered 1120px frame instead of two far-apart columns; jump-ins are rows with rules and a sliding arrow; the story is a numbered line with a dot on the chapter you are in; items rise in one after another. */
+body.stitch.menu .top .nav{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px clamp(48px,8vw,120px);max-width:1120px;margin:0 auto;box-sizing:border-box;width:100%;place-content:safe center;background:rgba(10,12,16,.55)}
+body.stitch.menu .top .nav .mgrp button{box-sizing:border-box}
+body.stitch.menu .top .nav .mh{font-size:13px;letter-spacing:.02em;color:#a9abad;margin-bottom:10px}
+body.stitch.menu .top .nav .mgrp{gap:0;justify-items:stretch}
+body.stitch.menu .top .nav .mjump button{position:relative;display:block;width:100%;text-align:left;font-size:clamp(26px,3vw,40px)!important;padding:18px 48px 18px 0;border-top:1px solid rgba(244,241,232,.16);transition:padding .35s cubic-bezier(.2,.7,.2,1),color .2s}
+body.stitch.menu .top .nav .mjump button:last-of-type{border-bottom:1px solid rgba(244,241,232,.16)}
+body.stitch.menu .top .nav .mjump span{margin-top:4px;font-size:14px;color:#a9abad}
+body.stitch.menu .top .nav .mjump button::after{content:"";position:absolute;right:4px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;border:1px solid rgba(244,241,232,.3);background:no-repeat center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M1 7h11M8 3l4 4-4 4' fill='none' stroke='%23f4f1e8' stroke-width='1.4'/%3E%3C/svg%3E");opacity:.5;transition:opacity .2s,transform .35s cubic-bezier(.2,.7,.2,1),background-color .2s}
+body.stitch.menu .top .nav .mjump button:hover,body.stitch.menu .top .nav .mjump button:focus-visible{padding-left:12px}
+body.stitch.menu .top .nav .mjump button:hover::after,body.stitch.menu .top .nav .mjump button:focus-visible::after{opacity:1;transform:translateX(-4px);background-color:rgba(244,241,232,.14)}
+body.stitch.menu .top .nav .mjump button:first-of-type b{font-style:italic}
+body.stitch.menu .top .nav .mstory{counter-reset:ch;position:relative;align-self:center}
+body.stitch.menu .top .nav .mstory button{counter-increment:ch;position:relative;display:flex;align-items:baseline;gap:14px;width:100%;text-align:left;font-size:clamp(19px,1.8vw,24px)!important;padding:7px 0 7px 26px;color:rgba(244,241,232,.62);transition:color .2s}
+body.stitch.menu .top .nav .mstory button::before{content:counter(ch,decimal-leading-zero);order:-1;font:400 11px/1 var(--display);color:#8d8f92;min-width:18px;font-variant-numeric:tabular-nums}
+body.stitch.menu .top .nav .mstory button::after{content:"";position:absolute;left:4px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;border:1px solid rgba(244,241,232,.4);background:#14171c;box-sizing:border-box;transition:background .2s,transform .2s}
+body.stitch.menu .top .nav .mstory::before{content:"";position:absolute;left:7.5px;top:calc(13px + 24px);bottom:calc(19px + 56px);width:1px;background:rgba(244,241,232,.18)}
+body.stitch.menu .top .nav .mstory button:hover,body.stitch.menu .top .nav .mstory button:focus-visible,body.stitch.menu .top .nav .mstory button[aria-current=page]{color:#f4f1e8}
+body.stitch.menu .top .nav .mstory button[aria-current=page]::after{background:#f4f1e8;border-color:#f4f1e8;transform:scale(1.5);box-shadow:0 0 0 4px rgba(244,241,232,.15)}
+body.stitch.menu .top .nav .mstory button[aria-current=page]>.mhere{display:inline}
+body.stitch.menu .top .nav .mstory .mhere{display:none;font:400 12px/1 var(--display);color:#a9abad}
+body.stitch.menu .top .nav .mstory .mabout{counter-increment:none;margin-top:28px;padding-left:0;font:400 15px/1.3 var(--display)!important;color:#c9cacb;border-top:1px solid rgba(244,241,232,.16);padding-top:20px}
+body.stitch.menu .top .nav .mstory .mabout::before,body.stitch.menu .top .nav .mstory .mabout::after{display:none}
+body.stitch.menu .top .nav .mgrp>*{animation:mrise .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*45ms + 80ms)}
+body.menu #smeter{opacity:0!important;pointer-events:none}
+@keyframes mrise{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){body.stitch.menu .top .nav .mgrp>*{animation:none}body.stitch.menu .top .nav .mjump button{transition:none}}
+@media(max-width:760px){body.stitch.menu .top .nav{grid-template-columns:1fr;place-content:start stretch;gap:40px;padding:84px 20px 40px}body.stitch.menu .top .nav .mjump button{padding:14px 44px 14px 0}body.stitch.menu .top .nav .mjump button:hover{padding-left:0}}
 </style>
 
 <canvas id="abg" aria-hidden="true"></canvas>
@@ -1170,7 +1358,7 @@ body.stitch #explore{margin-top:0;padding-top:12svh}
   <div class="brand">
     <h1>The Oldest <em>Congress</em></h1>
     <a id="logo-a" href="#" aria-label="The Oldest Congress, back to the top"><svg id="logo" viewBox="0 0 24 24" width="34" height="34" fill="#f4f1e8" aria-hidden="true"><g class="lgv" style="transform-origin:18.03px 20.47px"><g style="--y:20"><circle cx="12.5" cy="3.5" r="0.4" style="--x:12"/></g><g style="--y:20"><circle cx="13.5" cy="3.5" r="0.4" style="--x:13"/></g><g style="--y:19"><circle cx="11.5" cy="4.5" r="0.24" style="--x:11"/></g><g style="--y:19"><circle cx="12.5" cy="4.5" r="0.24" style="--x:12"/></g><g style="--y:19"><circle cx="13.5" cy="4.5" r="0.4" style="--x:13"/></g><g style="--y:19"><circle cx="14.5" cy="4.5" r="0.4" style="--x:14"/></g><g style="--y:18"><circle cx="9.5" cy="5.5" r="0.4" style="--x:9"/></g><g style="--y:18"><circle cx="10.5" cy="5.5" r="0.4" style="--x:10"/></g><g style="--y:18"><circle cx="11.5" cy="5.5" r="0.4" style="--x:11"/></g><g style="--y:18"><circle cx="12.5" cy="5.5" r="0.24" style="--x:12"/></g><g style="--y:18"><circle cx="13.5" cy="5.5" r="0.4" style="--x:13"/></g><g style="--y:18"><circle cx="14.5" cy="5.5" r="0.4" style="--x:14"/></g><g style="--y:17"><circle cx="8.5" cy="6.5" r="0.4" style="--x:8"/></g><g style="--y:17"><circle cx="9.5" cy="6.5" r="0.4" style="--x:9"/></g><g style="--y:17"><circle cx="10.5" cy="6.5" r="0.4" style="--x:10"/></g><g style="--y:17"><circle cx="11.5" cy="6.5" r="0.4" style="--x:11"/></g><g style="--y:17"><circle cx="12.5" cy="6.5" r="0.4" style="--x:12"/></g><g style="--y:17"><circle cx="13.5" cy="6.5" r="0.24" style="--x:13"/></g><g style="--y:17"><circle cx="14.5" cy="6.5" r="0.4" style="--x:14"/></g><g style="--y:17"><circle cx="15.5" cy="6.5" r="0.4" style="--x:15"/></g><g style="--y:16"><circle cx="7.5" cy="7.5" r="0.4" style="--x:7"/></g><g style="--y:16"><circle cx="8.5" cy="7.5" r="0.4" style="--x:8"/></g><g style="--y:16"><circle cx="9.5" cy="7.5" r="0.4" style="--x:9"/></g><g style="--y:16"><circle cx="10.5" cy="7.5" r="0.4" style="--x:10"/></g><g style="--y:16"><circle cx="11.5" cy="7.5" r="0.4" style="--x:11"/></g><g style="--y:16"><circle cx="12.5" cy="7.5" r="0.4" style="--x:12"/></g><g style="--y:16"><circle cx="13.5" cy="7.5" r="0.24" style="--x:13"/></g><g style="--y:16"><circle cx="14.5" cy="7.5" r="0.24" style="--x:14"/></g><g style="--y:16"><circle cx="15.5" cy="7.5" r="0.4" style="--x:15"/></g><g style="--y:16"><circle cx="16.5" cy="7.5" r="0.4" style="--x:16"/></g><g style="--y:15"><circle cx="5.5" cy="8.5" r="0.4" style="--x:5"/></g><g style="--y:15"><circle cx="6.5" cy="8.5" r="0.4" style="--x:6"/></g><g style="--y:15"><circle cx="7.5" cy="8.5" r="0.4" style="--x:7"/></g><g style="--y:15"><circle cx="8.5" cy="8.5" r="0.4" style="--x:8"/></g><g style="--y:15"><circle cx="9.5" cy="8.5" r="0.4" style="--x:9"/></g><g style="--y:15"><circle cx="10.5" cy="8.5" r="0.4" style="--x:10"/></g><g style="--y:15"><circle cx="11.5" cy="8.5" r="0.4" style="--x:11"/></g><g style="--y:15"><circle cx="12.5" cy="8.5" r="0.4" style="--x:12"/></g><g style="--y:15"><circle cx="13.5" cy="8.5" r="0.4" style="--x:13"/></g><g style="--y:15"><circle cx="14.5" cy="8.5" r="0.24" style="--x:14"/></g><g style="--y:15"><circle cx="15.5" cy="8.5" r="0.24" style="--x:15"/></g><g style="--y:14"><circle cx="4.5" cy="9.5" r="0.24" style="--x:4"/></g><g style="--y:14"><circle cx="5.5" cy="9.5" r="0.24" style="--x:5"/></g><g style="--y:14"><circle cx="6.5" cy="9.5" r="0.4" style="--x:6"/></g><g style="--y:14"><circle cx="7.5" cy="9.5" r="0.4" style="--x:7"/></g><g style="--y:14"><circle cx="8.5" cy="9.5" r="0.4" style="--x:8"/></g><g style="--y:14"><circle cx="9.5" cy="9.5" r="0.4" style="--x:9"/></g><g style="--y:14"><circle cx="10.5" cy="9.5" r="0.4" style="--x:10"/></g><g style="--y:14"><circle cx="11.5" cy="9.5" r="0.4" style="--x:11"/></g><g style="--y:14"><circle cx="12.5" cy="9.5" r="0.4" style="--x:12"/></g><g style="--y:14"><circle cx="13.5" cy="9.5" r="0.4" style="--x:13"/></g><g style="--y:14"><circle cx="14.5" cy="9.5" r="0.4" style="--x:14"/></g><g style="--y:13"><circle cx="3.5" cy="10.5" r="0.4" style="--x:3"/></g><g style="--y:13"><circle cx="4.5" cy="10.5" r="0.4" style="--x:4"/></g><g style="--y:13"><circle cx="5.5" cy="10.5" r="0.24" style="--x:5"/></g><g style="--y:13"><circle cx="6.5" cy="10.5" r="0.24" style="--x:6"/></g><g style="--y:13"><circle cx="7.5" cy="10.5" r="0.4" style="--x:7"/></g><g style="--y:13"><circle cx="8.5" cy="10.5" r="0.4" style="--x:8"/></g><g style="--y:13"><circle cx="9.5" cy="10.5" r="0.4" style="--x:9"/></g><g style="--y:13"><circle cx="10.5" cy="10.5" r="0.4" style="--x:10"/></g><g style="--y:13"><circle cx="11.5" cy="10.5" r="0.4" style="--x:11"/></g><g style="--y:13"><circle cx="12.5" cy="10.5" r="0.4" style="--x:12"/></g><g style="--y:12"><circle cx="4.5" cy="11.5" r="0.4" style="--x:4"/></g><g style="--y:12"><circle cx="5.5" cy="11.5" r="0.4" style="--x:5"/></g><g style="--y:12"><circle cx="6.5" cy="11.5" r="0.24" style="--x:6"/></g><g style="--y:12"><circle cx="7.5" cy="11.5" r="0.4" style="--x:7"/></g><g style="--y:12"><circle cx="8.5" cy="11.5" r="0.4" style="--x:8"/></g><g style="--y:12"><circle cx="9.5" cy="11.5" r="0.4" style="--x:9"/></g><g style="--y:12"><circle cx="10.5" cy="11.5" r="0.4" style="--x:10"/></g><g style="--y:12"><circle cx="11.5" cy="11.5" r="0.4" style="--x:11"/></g><g style="--y:12"><circle cx="12.5" cy="11.5" r="0.4" style="--x:12"/></g><g style="--y:11"><circle cx="5.5" cy="12.5" r="0.4" style="--x:5"/></g><g style="--y:11"><circle cx="6.5" cy="12.5" r="0.4" style="--x:6"/></g><g style="--y:11"><circle cx="7.5" cy="12.5" r="0.24" style="--x:7"/></g><g style="--y:11"><circle cx="8.5" cy="12.5" r="0.4" style="--x:8"/></g><g style="--y:11"><circle cx="9.5" cy="12.5" r="0.4" style="--x:9"/></g><g style="--y:11"><circle cx="10.5" cy="12.5" r="0.4" style="--x:10"/></g><g style="--y:11"><circle cx="11.5" cy="12.5" r="0.4" style="--x:11"/></g><g style="--y:11"><circle cx="12.5" cy="12.5" r="0.4" style="--x:12"/></g><g style="--y:11"><circle cx="13.5" cy="12.5" r="0.4" style="--x:13"/></g><g style="--y:10"><circle cx="5.5" cy="13.5" r="0.4" style="--x:5"/></g><g style="--y:10"><circle cx="6.5" cy="13.5" r="0.4" style="--x:6"/></g><g style="--y:10"><circle cx="7.5" cy="13.5" r="0.24" style="--x:7"/></g><g style="--y:10"><circle cx="8.5" cy="13.5" r="0.24" style="--x:8"/></g><g style="--y:10"><circle cx="12.5" cy="13.5" r="0.4" style="--x:12"/></g><g style="--y:10"><circle cx="13.5" cy="13.5" r="0.4" style="--x:13"/></g><g style="--y:9"><circle cx="6.5" cy="14.5" r="0.4" style="--x:6"/></g><g style="--y:9"><circle cx="7.5" cy="14.5" r="0.4" style="--x:7"/></g><g style="--y:9"><circle cx="13.5" cy="14.5" r="0.4" style="--x:13"/></g><g style="--y:9"><circle cx="14.5" cy="14.5" r="0.4" style="--x:14"/></g><g style="--y:8"><circle cx="13.5" cy="15.5" r="0.4" style="--x:13"/></g><g style="--y:8"><circle cx="14.5" cy="15.5" r="0.4" style="--x:14"/></g><g style="--y:8"><circle cx="15.5" cy="15.5" r="0.4" style="--x:15"/></g><g style="--y:7"><circle cx="14.5" cy="16.5" r="0.4" style="--x:14"/></g><g style="--y:7"><circle cx="15.5" cy="16.5" r="0.4" style="--x:15"/></g><g style="--y:6"><circle cx="15.5" cy="17.5" r="0.4" style="--x:15"/></g><g style="--y:6"><circle cx="16.5" cy="17.5" r="0.4" style="--x:16"/></g><g style="--y:5"><circle cx="16.5" cy="18.5" r="0.4" style="--x:16"/></g><g style="--y:5"><circle cx="17.5" cy="18.5" r="0.4" style="--x:17"/></g><g style="--y:4"><circle cx="16.5" cy="19.5" r="0.4" style="--x:16"/></g><g style="--y:4"><circle cx="17.5" cy="19.5" r="0.4" style="--x:17"/></g><g style="--y:3"><circle cx="17.5" cy="20.5" r="0.4" style="--x:17"/></g></g><g class="lgb"><g style="--y:5"><circle cx="13.5" cy="18.5" r="0.4" style="--x:13"/></g><g style="--y:5"><circle cx="14.5" cy="18.5" r="0.4" style="--x:14"/></g><g style="--y:5"><circle cx="15.5" cy="18.5" r="0.4" style="--x:15"/></g><g style="--y:5"><circle cx="18.5" cy="18.5" r="0.4" style="--x:18"/></g><g style="--y:5"><circle cx="19.5" cy="18.5" r="0.4" style="--x:19"/></g><g style="--y:5"><circle cx="20.5" cy="18.5" r="0.4" style="--x:20"/></g><g style="--y:5"><circle cx="21.5" cy="18.5" r="0.4" style="--x:21"/></g><g style="--y:4"><circle cx="12.5" cy="19.5" r="0.4" style="--x:12"/></g><g style="--y:4"><circle cx="13.5" cy="19.5" r="0.4" style="--x:13"/></g><g style="--y:4"><circle cx="14.5" cy="19.5" r="0.4" style="--x:14"/></g><g style="--y:4"><circle cx="15.5" cy="19.5" r="0.4" style="--x:15"/></g><g style="--y:4"><circle cx="18.5" cy="19.5" r="0.4" style="--x:18"/></g><g style="--y:4"><circle cx="19.5" cy="19.5" r="0.4" style="--x:19"/></g><g style="--y:4"><circle cx="20.5" cy="19.5" r="0.4" style="--x:20"/></g><g style="--y:4"><circle cx="21.5" cy="19.5" r="0.4" style="--x:21"/></g><g style="--y:4"><circle cx="22.5" cy="19.5" r="0.4" style="--x:22"/></g><g style="--y:3"><circle cx="12.5" cy="20.5" r="0.4" style="--x:12"/></g><g style="--y:3"><circle cx="13.5" cy="20.5" r="0.4" style="--x:13"/></g><g style="--y:3"><circle cx="14.5" cy="20.5" r="0.4" style="--x:14"/></g><g style="--y:3"><circle cx="15.5" cy="20.5" r="0.4" style="--x:15"/></g><g style="--y:3"><circle cx="16.5" cy="20.5" r="0.4" style="--x:16"/></g><g style="--y:3"><circle cx="18.5" cy="20.5" r="0.4" style="--x:18"/></g><g style="--y:3"><circle cx="19.5" cy="20.5" r="0.4" style="--x:19"/></g><g style="--y:3"><circle cx="20.5" cy="20.5" r="0.4" style="--x:20"/></g><g style="--y:3"><circle cx="21.5" cy="20.5" r="0.4" style="--x:21"/></g><g style="--y:3"><circle cx="22.5" cy="20.5" r="0.4" style="--x:22"/></g><g style="--y:2"><circle cx="12.5" cy="21.5" r="0.4" style="--x:12"/></g><g style="--y:2"><circle cx="13.5" cy="21.5" r="0.4" style="--x:13"/></g><g style="--y:2"><circle cx="14.5" cy="21.5" r="0.4" style="--x:14"/></g><g style="--y:2"><circle cx="15.5" cy="21.5" r="0.4" style="--x:15"/></g><g style="--y:2"><circle cx="16.5" cy="21.5" r="0.4" style="--x:16"/></g><g style="--y:2"><circle cx="17.5" cy="21.5" r="0.4" style="--x:17"/></g><g style="--y:2"><circle cx="18.5" cy="21.5" r="0.4" style="--x:18"/></g><g style="--y:2"><circle cx="19.5" cy="21.5" r="0.4" style="--x:19"/></g><g style="--y:2"><circle cx="20.5" cy="21.5" r="0.4" style="--x:20"/></g><g style="--y:2"><circle cx="21.5" cy="21.5" r="0.4" style="--x:21"/></g><g style="--y:2"><circle cx="22.5" cy="21.5" r="0.4" style="--x:22"/></g></g></svg><span class="lgw" aria-hidden="true">The Oldest Congress</span></a><button id="infob" data-modal="v-sources" aria-label="About this site"><i>i</i></button><button id="menub" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><i></i><i></i></button>
-    <nav class="nav" id="mainnav" aria-label="Menu"><div class="mgrp mjump"><p class="mh">Jump in</p><button data-view="play"><b>Play Wait Your Turn</b><span>Take a seat in 2017 and wait through four elections</span></button><button data-view="act" data-arg="t-who"><b>Who's like you?</b><span>Light up the members who share your age and traits</span></button><button data-view="explore"><b>Explore the chamber</b><span>Every member from 2017 to 2025, by age</span></button><button data-view="ask"><b>How old are you?</b><span>When you could vote and run for office</span></button></div><div class="mgrp mstory"><p class="mh">Or read the story</p><button data-view="room">The room today</button><button data-view="hist">Since 1789</button><button data-view="map">Where they serve</button><button data-view="gens">Who they are</button><button data-view="how">The rules</button><button data-view="about">About this site</button></div></nav>
+    <nav class="nav" id="mainnav" aria-label="Menu"><div class="mgrp mjump"><p class="mh">Jump in</p><button data-view="play"><b>Play Wait Your Turn</b><span>Take a seat in 2017 and wait through four elections</span></button><button data-view="act" data-arg="t-who"><b>Who's like you?</b><span>Light up the members who share your age and traits</span></button><button data-view="explore"><b>Explore the chamber</b><span>Every member from 2017 to 2025, by age</span></button><button data-view="ask"><b>How old are you?</b><span>When you could vote and run for office</span></button><button data-view="doit"><b>What you can do</b><span>Real next steps, from voting to running</span></button></div><div class="mgrp mstory"><p class="mh">Or read the story</p><button data-view="room">The room today</button><button data-view="hist">Since 1789</button><button data-view="map">Where they serve</button><button data-view="gens">Who they are</button><button data-view="how">The rules</button><button data-view="play">Your turn</button><button data-view="doit">Your move</button><button data-view="about" class="mabout">About this site</button></div></nav>
   </div>
   <div class="vs" id="vs"></div>
 </header>
@@ -1263,6 +1451,23 @@ body.stitch #explore{margin-top:0;padding-top:12svh}
     <button class="hubtile" data-go="mini:h-run"><span class="hubico" id="ico-run" aria-hidden="true"></span><b>Could you run?</b><span class="hd">What you are old enough for, and when.</span></button>
   </div>
 </section>
+<section id="doit" aria-labelledby="doit-t">
+  <div class="dosheet">
+  <div class="dohead"><div>
+  <p class="doeye">Your move</p>
+  <h2 class="dotitle" id="doit-t">You don't have to wait for a seat.</h2>
+  <p class="dolede" id="doitlede"></p>
+  </div><figure class="dophoto"><div class="dopic"><canvas class="doasc" aria-hidden="true"></canvas><img src="game-assets/doit/chalk.jpg" alt="Chalk writing on a sidewalk: Democracy needs your courage, with the letters spelling 'your' and 'rage' in yellow." width="1180" height="960" loading="lazy" decoding="async"></div></figure></div>
+  <div class="dogrid"><article class="dog g1"><span class="donum">01</span><h3>Know who represents you</h3><p>Put names to the seats that are yours.</p><div class="dobtns"><a class="dobtn" href="https://www.congress.gov/members/find-your-member" target="_blank" rel="noopener"><span><b>Find your members of Congress</b><small>Congress.gov</small></span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="dobtn" href="https://pluralpolicy.com/find-your-legislator" target="_blank" rel="noopener"><span><b>Find your state legislators</b><small>Plural Policy</small></span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="dobtn" href="https://ballotpedia.org/Sample_Ballot_Lookup" target="_blank" rel="noopener"><span><b>See every race on your ballot</b><small>Ballotpedia</small></span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="dobtn" href="https://ed.icivics.org/students" target="_blank" rel="noopener"><span><b>Learn it by playing</b><small>iCivics</small></span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div></article><article class="dog g2"><span class="donum">02</span><h3>Vote, and help others vote</h3><p>The one step everyone 18 and older can take.</p><div class="dobtns"><a class="dobtn" href="https://vote.gov/" target="_blank" rel="noopener"><span><b>Register, or check that you are</b><small>Vote.gov</small></span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="dobtn" href="https://www.vote411.org/" target="_blank" rel="noopener"><span><b>Make a plan to vote</b><small>League of Women Voters</small></span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="dobtn" href="https://www.eac.gov/help-america-vote" target="_blank" rel="noopener"><span><b>Work the polls on election day</b><small>U.S. Election Assistance Commission</small></span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div></article><article class="dog g3"><span class="donum">03</span><h3>Speak up</h3><p>Members and agencies count what they hear.</p><div class="dobtns"><a class="dobtn" href="https://www.house.gov/representatives/find-your-representative" target="_blank" rel="noopener"><span><b>Write or call your representative</b><small>house.gov</small></span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="dobtn" href="https://www.senate.gov/senators/senators-contact.htm" target="_blank" rel="noopener"><span><b>Write or call your senators</b><small>senate.gov</small></span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="dobtn" href="https://www.regulations.gov/" target="_blank" rel="noopener"><span><b>Comment on a proposed federal rule</b><small>Regulations.gov</small></span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div></article><article class="dog g4"><span class="donum">04</span><h3>Serve, work inside, run</h3><p>The same first steps as the game, for real.</p><div class="dobtns"><a class="dobtn" href="https://www.house.gov/educators-and-students/college-internships" target="_blank" rel="noopener"><span><b>Intern in a House office</b><small>house.gov</small></span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="dobtn" href="https://www.senate.gov/employment/po/positions.htm" target="_blank" rel="noopener"><span><b>Apply for a Senate job</b><small>senate.gov</small></span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="dobtn" href="https://americorps.gov/" target="_blank" rel="noopener"><span><b>Serve with AmeriCorps</b><small>AmeriCorps</small></span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="dobtn" href="https://ballotpedia.org/School_board_elections,_2026" target="_blank" rel="noopener"><span><b>Look up school board races</b><small>Ballotpedia</small></span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div></article></div>
+  <p class="donote">Official government sites and nonpartisan organizations only, each opened December 1, 2026. Many city councils and school boards also set aside time for public comment; your city or district posts the schedule.</p>
+  <footer class="sitefoot" role="contentinfo">
+    <div class="sfmain"><p class="sfname"><span class="sflogo" aria-hidden="true"></span>The Oldest <i>Congress</i></p>
+      <nav class="sflinks" aria-label="Footer"><button type="button" class="sfa" data-sf="game">Play Wait Your Turn</button><button type="button" class="sfa" data-sf="about">About this site</button><button type="button" class="sfa sftop" data-sf="top">Back to top <span aria-hidden="true">↑</span></button></nav></div>
+    <p class="sfcred">Made by Sydney Nguyen for a data visualization course, MDes, San José State University, 2026.</p>
+    <p class="sfsrc">Members and ages from the @unitedstates congress-legislators project. Backgrounds from members' CRS profiles. Population ages from the U.S. Census Bureau. Full sources under About this site.</p>
+  </footer>
+  </div>
+</section>
 <section id="v-mini" aria-label="Activity" hidden>
   <section class="hblock" id="h-run" aria-labelledby="h-run-t">
     <div class="hhead"><div><h2 class="sec" id="h-run-t">Could you run?</h2><p class="kick">Put in your birth year and see what you're old enough for.</p></div></div>
@@ -1321,7 +1526,7 @@ body.stitch #explore{margin-top:0;padding-top:12svh}
     <h2 class="sec">How to read the chamber</h2>
     <div class="cards">
       <article class="kcard">
-        <svg class="vis" viewBox="0 0 200 104" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-dasharray="0 11"><path d="M14 92A86 86 0 0 1 186 92" stroke="#87a0ff" stroke-width="8"/><path d="M30 92A70 70 0 0 1 170 92" stroke="#ffb552" stroke-width="8"/><path d="M68 92A32 32 0 0 1 132 92" stroke="#7be0a1" stroke-width="6" stroke-dasharray="0 8"/></g><text x="6" y="103">← left</text><text x="194" y="103" text-anchor="end">right →</text><text x="100" y="103" text-anchor="middle">Senate</text></svg>
+        <svg class="vis" id="seatcard" viewBox="0 0 200 112" role="img" aria-label="A half circle of characters: House seats on the outer rows, Senate on the inner row, ordered left to right"></svg>
         <h3>Where each seat sits</h3>
         <p>Seats are ordered left to right by voting record, House outside and Senate inside. It is not the real seating plan.</p>
       </article>
@@ -1333,7 +1538,7 @@ body.stitch #explore{margin-top:0;padding-top:12svh}
       <article class="kcard">
         <div class="vis sw"><span><i class="gl" style="color:#ffb552">x</i>Lit</span><span><i class="gl dim">x</i>Dim</span><span><i class="dash"></i>Empty</span></div>
         <h3>Lit and dim</h3>
-        <p>Lit seats match the view, generation and tool you have open. Dim seats do not. Dashed ovals are empty seats. A seat with a dashed outline is unknown for your filter: not on the source list for a trait, or too few shared votes to compare in the quiz. Unknown is never counted as a no. For race, members on no list are drawn dim, but the count still lists them as unknown.</p>
+        <p>Lit seats match what you picked. Dim seats don't. An empty oval is a vacant seat.</p><details class="more"><summary>Unknown</summary><p>In Who's like you?, a seat with a dashed outline is unknown: the sources don't list that member for the trait. Unknown is never counted as a no. For race, members on no list are drawn dim, but the count still lists them as unknown.</p></details>
       </article>
       <article class="kcard">
         <div class="vis stamp"><b>Jan 3</b><span>opening day</span></div>
@@ -1376,7 +1581,7 @@ body.stitch #explore{margin-top:0;padding-top:12svh}
       <li>Senate seats up in 2026 (33 regular, 2 special for Ohio and Florida): term end dates in unitedstates/congress-legislators; see also <a href="https://en.wikipedia.org/wiki/2026_United_States_Senate_elections" target="_blank" rel="noopener">2026 United States Senate elections</a> (Wikipedia).</li>
     </ol></section>
     <section class="srcgroup"><h3>Generation timeline</h3><ol class="cite" id="tlcite"></ol></section>
-    <section class="srcgroup"><h3>Background photos</h3><ol class="cite"><li>Chamber page: the U.S. Capitol at sunrise. Photographer and license to be added.</li><li>Play: Martin Falbisoner. <i>Capitol at Dusk 2</i>. CC BY-SA 3.0. <a href="https://commons.wikimedia.org/wiki/File:Capitol_at_Dusk_2.jpg">Wikimedia Commons</a></li><li>How Congress works: United States House of Representatives. <i>United States House of Representatives chamber</i>. Public domain. <a href="https://commons.wikimedia.org/wiki/File:United_States_House_of_Representatives_chamber.jpg">Wikimedia Commons</a></li><li>Generations: Ian Poellet. <i>Wallach Place rowhouses, Greater U Street Historic District, Washington, DC</i>. CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Wallach_Place_rowhouses_-_Greater_U_Street_HD_-_Washington_DC.jpg">Wikimedia Commons</a></li><li>Since 1789: Bradley Weber. <i>National Mall, Reflecting Pool</i>. CC BY 2.0. <a href="https://commons.wikimedia.org/wiki/File:National_Mall_-_Reflecting_Pool_(45885661671).jpg">Wikimedia Commons</a></li><li>All are shown blurred, darkened and with grain added.</li><li>In the game: United States House of Representatives. <i>United States House of Representatives chamber</i>. Public domain. <a href="https://commons.wikimedia.org/wiki/File:United_States_House_of_Representatives_chamber.jpg">Wikimedia Commons</a></li><li>Generations backgrounds, from Unsplash (free to use under the Unsplash License): Silent Generation, photo by <a href="https://unsplash.com/photos/2PdHHSPfjCI">Emily Schultz</a>; Baby boomers, photo by <a href="https://unsplash.com/photos/WeR-EmwT12A">Boston Public Library</a>; Gen X, photo by <a href="https://unsplash.com/photos/yo01Z-9HQAw">Hush Naidoo Jade Photography</a>.; Quartz, the first handheld mobile phone photo (Millennials), and SEO PowerSuite, Larry Page and Sergey Brin (Gen Z); photographers and licenses to be added</li></ol></section>
+    <section class="srcgroup"><h3>Background photos</h3><ol class="cite"><li>Chamber page: the U.S. Capitol at sunrise. Photographer and license to be added.</li><li>Play: Martin Falbisoner. <i>Capitol at Dusk 2</i>. CC BY-SA 3.0. <a href="https://commons.wikimedia.org/wiki/File:Capitol_at_Dusk_2.jpg">Wikimedia Commons</a></li><li>How Congress works: United States House of Representatives. <i>United States House of Representatives chamber</i>. Public domain. <a href="https://commons.wikimedia.org/wiki/File:United_States_House_of_Representatives_chamber.jpg">Wikimedia Commons</a></li><li>Generations: Ian Poellet. <i>Wallach Place rowhouses, Greater U Street Historic District, Washington, DC</i>. CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Wallach_Place_rowhouses_-_Greater_U_Street_HD_-_Washington_DC.jpg">Wikimedia Commons</a></li><li>Since 1789: Bradley Weber. <i>National Mall, Reflecting Pool</i>. CC BY 2.0. <a href="https://commons.wikimedia.org/wiki/File:National_Mall_-_Reflecting_Pool_(45885661671).jpg">Wikimedia Commons</a></li><li>All are shown blurred, darkened and with grain added.</li><li>In the game: United States House of Representatives. <i>United States House of Representatives chamber</i>. Public domain. <a href="https://commons.wikimedia.org/wiki/File:United_States_House_of_Representatives_chamber.jpg">Wikimedia Commons</a></li><li>Generations backgrounds, from Unsplash (free to use under the Unsplash License): Silent Generation, photo by <a href="https://unsplash.com/photos/2PdHHSPfjCI">Emily Schultz</a>; Baby boomers, photo by <a href="https://unsplash.com/photos/WeR-EmwT12A">Boston Public Library</a>; Gen X, photo by <a href="https://unsplash.com/photos/yo01Z-9HQAw">Hush Naidoo Jade Photography</a>.; Quartz, the first handheld mobile phone photo (Millennials), and SEO PowerSuite, Larry Page and Sergey Brin (Gen Z); photographers and licenses to be added</li><li>Your move tiles, from Unsplash (free to use under the Unsplash License): The U.S. Capitol, photo by <a href="https://unsplash.com/photos/XWW746i6WoM">Louis Velazquez</a>; A state capitol building, photo by <a href="https://unsplash.com/photos/nWgGOU31D0w">Trac Vu</a>; Two voting booths, photo by <a href="https://unsplash.com/photos/QpdNe6njPlw">Jesse Paul</a>; Students in a classroom, photo by <a href="https://unsplash.com/photos/zFSo6bnZJTw">Quilia</a>; An envelope going into a ballot box, photo by <a href="https://unsplash.com/photos/IBWJsMObnnU">Arnaud Jaegers</a>; I Voted stickers, photo by <a href="https://unsplash.com/photos/ls8Kc0P9hAA">Element5 Digital</a>; Vote here signs outside a polling place, photo by <a href="https://unsplash.com/photos/Pl9mKIpWw6g">Ernie Journeys</a>; A pen writing a letter, photo by <a href="https://unsplash.com/photos/y02jEX_B0O0">Aaron Burden</a>; A man on the phone at a desk, photo by <a href="https://unsplash.com/photos/jJCmXQajQWI">Vitaly Gariev</a>; Hands typing on a laptop, photo by <a href="https://unsplash.com/photos/npxXWgQ33ZQ">Glenn Carstens-Peters</a>; The inside of the Capitol dome, photo by <a href="https://unsplash.com/photos/V9FoviVDvfw">Dillon T.</a>; Two people shaking hands across a desk, photo by <a href="https://unsplash.com/photos/qFSQFSmfZkA">Mina Rad</a>; Volunteers packing bags, photo by <a href="https://unsplash.com/photos/Cns0h4ypRyA">Ismael Paramo</a>; An empty classroom, photo by <a href="https://unsplash.com/photos/PDRFeeDniCk">Ivan Aleksic</a>.</li></ol></section>
     <section class="srcgroup"><h3>Generation photos</h3><p class="listnote">Shown as halftones in the generation cards. From Wikimedia Commons under the license listed, except the Brown v. Board photo (Getty Images) and the Google founders photo (SEO PowerSuite).</p><ol class="cite" id="fimgcite"></ol></section>
     <section class="srcgroup"><h3>Members and portraits</h3><ol class="cite">
       <li>The @unitedstates project. <i>congress-legislators</i>: legislators-current.yaml and legislators-historical.yaml. GitHub. <a href="https://github.com/unitedstates/congress-legislators">github.com/unitedstates/congress-legislators</a></li>
@@ -1703,7 +1908,7 @@ function setBg(k){const B=document.body;if(B.dataset.bg===k)return;B.dataset.bg=
   let L=$('bgs');if(!L){L=document.createElement('div');L.id='bgs';L.setAttribute('aria-hidden','true');B.prepend(L);for(const q of ['chamber','about','gen','g4','g3','g2','g1','g0','how','play']){const d=document.createElement('div');d.dataset.k=q;d.style.backgroundImage=`url("${BGU[q]||DB.bg}")`;L.append(d)}L.offsetWidth}
   L.querySelectorAll('div').forEach(d=>d.classList.toggle('on',d.dataset.k===k));
   const a=$('abg'),first=!setBg.done;setBg.done=1;clearTimeout(setBg.t);if(first){asciiBg(B.classList.contains('playing')?null:src);return}a.style.opacity=0;setBg.t=setTimeout(()=>{asciiBg(B.classList.contains('playing')?null:src);a.style.opacity=''},600)}
-function showView(v,arg){const V0=v,B=document.body,J={how:'rules',hist:'v-about',gens:'gens',explore:'explore',ask:'ask',room:'cpin',map:'usmap',play:'v-hub',game:'v-hub'}[v],M=v==='mini',A=v==='about';if(J||M||A)v='chamber';modal(null);const game=false; /* the game is the last chapter of the page now, not a separate state */
+function showView(v,arg){const V0=v,B=document.body,J={how:'rules',hist:'v-about',gens:'gens',explore:'explore',ask:'ask',room:'cpin',map:'usmap',play:'v-hub',game:'v-hub',doit:'doit'}[v],M=v==='mini',A=v==='about';if(J||M||A)v='chamber';modal(null);const game=false; /* the game is the last chapter of the page now, not a separate state */
   B.classList.add('stitch');B.classList.toggle('playing',game);B.classList.toggle('act',v==='act');B.classList.toggle('about',v!=='act');menu(false);
   for(const k of ['v-cham','v-mini','v-how','v-sources','gens','v-hub'])$(k).hidden=game;$('v-play').hidden=false;$('h-run').hidden=false;
   setBg(game?'play':'chamber');
@@ -1716,7 +1921,7 @@ let mFrom=null;function modal(id){const B=document.body,was=B.dataset.modal;if(!
 document.addEventListener('click',e=>{const o=e.target.closest('[data-modal]:not(body)');if(o){modal(o.dataset.modal);return}if(e.target.closest('.mx,#mveil'))modal(null)});addEventListener('keydown',e=>{if(e.key==='Escape')modal(null)});
 function menu(open){document.body.classList.toggle('menu',open);const b=$('menub');if(b)b.setAttribute('aria-expanded',open)}
 /* The story, top to bottom (Sydney, Nov 17): chamber, history, generations, how Congress works, then the game. [element, label, photo, menu view] */
-const CHAPS=[['cpin','The room today','chamber','room'],['explore','Explore','chamber','explore'],['v-about','Since 1789','about','hist'],['gens','Who they are','gen','gens'],['rules','The rules','how','how'],['v-hub','Your turn','play','play']];
+const CHAPS=[['cpin','The room today','chamber','room'],['explore','Explore','chamber','explore'],['v-about','Since 1789','about','hist'],['gens','Who they are','gen','gens'],['rules','The rules','how','how'],['v-hub','Your turn','play','play'],['doit','Your move','chamber','doit']];
 function chapter(){const B=document.body,r=$('rail');if(!r||B.classList.contains('playing')){document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.view==='play'?'page':'false'));return}
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches,act=B.classList.contains('act');let cur=0;CHAPS.forEach(([id],i)=>{const e=$(id);if(!still)e.style.setProperty('--o',act?0:Math.max(0,Math.min(1,-e.getBoundingClientRect().top/innerHeight*1.3)).toFixed(3));if(e.offsetParent&&e.getBoundingClientRect().top<=innerHeight*.5)cur=i;if(e.getBoundingClientRect().top<innerHeight*.88)e.classList.add('in')});
   r.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',i===cur?'step':'false'));
@@ -1726,6 +1931,8 @@ function chapter(){const B=document.body,r=$('rail');if(!r||B.classList.contains
   document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.view===CHAPS[cur][3]?'page':'false'))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const [v,arg]=b.dataset.go.split(':');showView(v,arg)});
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view,b.dataset.arg));
+
+{const n=$('mainnav');if(n){n.querySelectorAll('.mgrp').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i)));n.querySelectorAll('.mstory button:not(.mabout)').forEach(b=>{const h=document.createElement('span');h.className='mhere';h.textContent='You are here';b.append(h)})}}
 $('menub').onclick=()=>menu(!document.body.classList.contains('menu'));addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 $('useage').onclick=e=>{S.useAge=!S.useAge;e.target.setAttribute('aria-pressed',S.useAge);e.target.textContent=S.useAge?'Showing members my age':'Light up members my age';render()};
 $('by').oninput=e=>{const v=+e.target.value;if(v>=1900&&v<=2026){S.by=v;render()}};
@@ -1733,7 +1940,7 @@ $('band').onchange=e=>{S.band=+e.target.value;render()};
 document.querySelectorAll('.view:not(.gen):not(.party) button').forEach(b=>b.onclick=()=>{S.view=b.dataset.v;document.querySelectorAll('.view:not(.gen):not(.party) button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
 /* Scrubber: dragging follows the pointer and switches Congress at the halfway point; on release, a click on the track, a tick or a key press, the knob eases to the nearest Congress. */
 const CONG=$('cong');let sAnim=0;
-function setC(c){if(c===S.c)return;S.c=c;S.sel=null;CONG.setAttribute('aria-valuetext',`${c}th Congress, ${startYear(c)}`);render();card(null)}
+function setC(c){if(c===S.c)return;S.c=c;S.sel=null;CONG.setAttribute('aria-valuetext',`${c}th Congress, ${startYear(c)}`);render();card(null);if(window.tickOn)tickOn()}
 function slideTo(t){t=Math.max(115,Math.min(119,t));cancelAnimationFrame(sAnim);const v0=+CONG.value;
   if(RM.matches||Math.abs(t-v0)<.002){CONG.value=t;setC(t);return}
   const d=Math.min(520,220+Math.abs(t-v0)*90),t0=performance.now();
@@ -1741,7 +1948,7 @@ function slideTo(t){t=Math.max(115,Math.min(119,t));cancelAnimationFrame(sAnim);
   sAnim=requestAnimationFrame(step)}
 CONG.oninput=()=>{cancelAnimationFrame(sAnim);setC(Math.round(+CONG.value))};
 CONG.onchange=()=>slideTo(Math.round(+CONG.value));
-CONG.addEventListener('pointerdown',e=>{const r=CONG.getBoundingClientRect(),R=14,f=(+CONG.value-115)/4,kx=r.left+R+f*(r.width-2*R);
+CONG.addEventListener('pointerdown',e=>{const r=CONG.getBoundingClientRect(),R=document.body.classList.contains('stitch')?8:14,f=(+CONG.value-115)/4,kx=r.left+R+f*(r.width-2*R);
   if(Math.abs(e.clientX-kx)<=R+4)return; // on the knob: native drag
   e.preventDefault();slideTo(Math.round(115+4*(e.clientX-r.left-R)/(r.width-2*R)))});
 CONG.addEventListener('keydown',e=>{const k={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1,PageDown:-1,PageUp:1}[e.key],c=Math.round(+CONG.value);
@@ -1757,12 +1964,12 @@ function face(cv,m,key='card',W=24,H=30,cw=CW,grid,gam=1.1){const d=devicePixelR
   cv.onpointermove=cv.onpointerdown=e=>glow(f,e);paintFace(f)}
 /* Real photo under an ASCII portrait: where the pointer (or a finger) passes, the characters part and the official portrait shows through, then the trail closes over about 2.5s (f.ph, drawn in paintFace). The ASCII grid was cut from the photo's central 5/6 (x 18.75-206.25, y 3.5-237.9 of 225x275, matched at r=.99), so PHC frames the photo the same way. Photos are public domain (@unitedstates images), hotlinked. */
 const PHC=[18.75,3.5,187.5,234.4];
-function reveal(cv,bg){if(!bg)return;const im=new Image();im.crossOrigin='anonymous';im.decoding='async';im.onload=()=>{cv._photo=im};im.src='https://unitedstates.github.io/images/congress/225x275/'+bg+'.jpg'}
+function reveal(cv,bg,url,crop){if(!bg&&!url)return;const im=new Image();im.decoding='async';im.onload=()=>{cv._photo=im;cv._crop=crop||PHC};im.src=url||'https://unitedstates.github.io/images/congress/225x275/'+bg+'.jpg'}
 function paintFace(f){if(!f.cv.isConnected)return;const {W,H,cw}=f,n=W*H,x=f.cv.getContext('2d');x.clearRect(0,0,W*cw,H*cw);x.textAlign='center';x.textBaseline='middle';
   if(!f.ch.length){x.font='400 14px Archivo,sans-serif';x.fillStyle='#b4b5b7';x.fillText('No portrait',W*cw/2,H*cw/2);return}
   const [a,b]=GR[f.m.g].map(hx),T=[244,241,232],fs=Math.round(cw*1.3),ph=f.ph,im=f.cv._photo;
   if(im&&ph.some(v=>v>.01)){const o=paintFace.o||(paintFace.o=document.createElement('canvas')),k=paintFace.k||(paintFace.k=document.createElement('canvas')),d=devicePixelRatio||1;
-    o.width=W*cw*d;o.height=H*cw*d;const ox=o.getContext('2d');ox.drawImage(im,...PHC,0,0,o.width,o.height);
+    o.width=W*cw*d;o.height=H*cw*d;const ox=o.getContext('2d');ox.drawImage(im,...(f.cv._crop||PHC),0,0,o.width,o.height);
     k.width=W;k.height=H;const kx=k.getContext('2d'),id=kx.createImageData(W,H);for(let i=0;i<n;i++){id.data[i*4+3]=Math.min(255,ph[i]*255)}kx.putImageData(id,0,0);
     ox.globalCompositeOperation='destination-in';ox.imageSmoothingEnabled=true;ox.imageSmoothingQuality='high';ox.drawImage(k,0,0,o.width,o.height);ox.globalCompositeOperation='source-over';
     x.drawImage(o,0,0,W*cw,H*cw)}
@@ -1810,7 +2017,10 @@ cv.onmouseleave=()=>{S.hov=null;mark();if(!S.sel)card(null)};
 cv.onclick=e=>{const m=hit(e);S.sel=m&&S.sel!==m.bg?m.bg:null;card(S.sel?m:null);mark()};
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;mFrom=null;showView('chamber');chGo(0);S.sel=b.dataset.bg;card(findM(S.sel));mark()};
 /* ---------- legend, ticks ---------- */
-$('ticks').innerHTML=[115,116,117,118,119].map(c=>`<span data-c="${c}" title="${c}th Congress">${startYear(c)}</span>`).join('');
+$('ticks').innerHTML=[115,116,117,118,119].map(c=>`<span data-c="${c}" title="${c}th Congress" style="--f:${(c-115)/4}">${startYear(c)}</span>`).join('');
+window.tickOn=()=>$('ticks').querySelectorAll('span').forEach(t=>t.classList.toggle('on',+t.dataset.c===S.c));tickOn();
+/* one nudge of the knob the first time the slider is on screen, so people see it moves */
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();setTimeout(()=>{const sc=$('scrub');sc.classList.add('nudge');setTimeout(()=>sc.classList.remove('nudge'),2400)},700)}},{threshold:1}).observe($('scrub'));
 $('ticks').onclick=e=>{const t=e.target.closest('[data-c]');if(t)slideTo(+t.dataset.c)};
 /* The Members list has its own filters (chamber, generation, party, sort, search); it does not follow the Today tab's filters. */
 function listR(){const q=$('q').value.trim().toLowerCase(),ch=$('lf-ch').value,g=$('lf-g').value,pp=$('lf-p').value,so=$('lf-s').value,all=S.all||[];
@@ -1853,7 +2063,7 @@ function renderFact(gm,box,dots,fk){
   else then=`None of the ${L} in Congress had been born yet. The oldest, <b>${old[1]}</b>, arrived ${old[6]-y} year${old[6]-y===1?'':'s'} later.`;
   box.innerHTML=`<div class="pic">${im?'<canvas width="440" height="440" role="img" aria-label="Photo drawn in typed characters: '+im.file.replace(/\.[a-z]+$/i,'').replace(/"/g,'')+'"></canvas><div class="credit">Photo: '+im.artist+(im.license?' · '+im.license:'')+(im.page?' · <a href="'+im.page+'" target="_blank" rel="noopener">'+(im.src||'Wikimedia Commons')+'</a>':'')+'</div>':`<div class="tile" style="--c:linear-gradient(135deg,${GR[gm.g][0]},${GR[gm.g][1]})" aria-hidden="true">${y}</div><div class="credit">No free-to-use photo for this one.</div>`}</div>
     <div><div class="tag">${f[1]==='born'?'When they were born':'When they turned 20'}</div><div class="yr">${y}</div><p class="fact">${f[3]}</p><p class="then">${then}</p><div class="src">Source: <a href="${f[5]}" target="_blank" rel="noopener">${f[4]}</a></div></div>`;
-  if(im)face(box.querySelector('canvas'),{id:key,g:gm.g},fk,56,56,6,im.g,2);
+  if(im){const cv=box.querySelector('canvas');face(cv,{id:key,g:gm.g},fk,56,56,6,im.g,2);reveal(cv,0,'game-assets/facts/'+key+'.jpg',[0,0,448,448])} /* the color photo shows through under the pointer (pipeline/build_fact_photos.py) */
   dots.innerHTML=gm.facts.map((_,i)=>`<button aria-label="Fact ${i+1} of ${gm.facts.length}" aria-current="${i===gm.i}" data-i="${i}"></button>`).join('');
 }
 {const seen=new Set();$('fimgcite').innerHTML=Object.values(DB.fimg).filter(v=>!seen.has(v.file)&&seen.add(v.file)).map(v=>`<li>${v.artist}. <i>${v.file}</i>.${v.license?' '+v.license+'.':''}${v.page?` <a href="${v.page}">Wikimedia Commons</a>`:''}</li>`).join('')}
@@ -1936,6 +2146,9 @@ $('gmodal').addEventListener('keydown',e=>{if(e.key==='ArrowRight')stepFact(1);e
   $('howsrc').onclick=e=>{e.preventDefault();showView('about')};
 })();
 
+/* How to read: the seat picture uses the chamber's own characters and colors: two House rows and the Senate row, ordered left to right, colored by a made-up mix of generations */
+{let h='';const rows=[[88,23,2],[74,19,2],[40,10,3]];rows.forEach(([R,n,w],ri)=>{for(let k=0;k<n;k++){const a=Math.PI*(1-k/(n-1)),g=[4,3,3,2,2,3,1,2,3,4,0,1,2][(k*7+ri*5)%13];h+=`<text x="${(100+R*Math.cos(a)).toFixed(1)}" y="${(94-R*Math.sin(a)).toFixed(1)}" style="fill:${mix(g,GY[g][0]+(GY[g][1]-GY[g][0])*(k%5)/4)}" text-anchor="middle" dominant-baseline="middle" class="gl">${GLYPH[g]}</text>`}});
+  h+='<text x="4" y="110" class="lab">← left</text><text x="196" y="110" text-anchor="end" class="lab">right →</text><text x="100" y="80" text-anchor="middle" class="lab">Senate</text><text x="100" y="110" text-anchor="middle" class="lab">House around it</text>';$('seatcard').innerHTML=h}
 $('gencard').innerHTML=GEN.map((g,i)=>`<span><i style="background:linear-gradient(135deg,${GR[i][0]},${GR[i][1]})">${GLYPH[i]}</i>${g}</span>`).join('');
 /* ---------- what was happening when they were young ---------- */
 // generation index matches GEN (0 = Gen Z ... 4 = Silent); years are Pew's
@@ -2081,7 +2294,7 @@ window.jmb=el=>{if(RM.matches||!el)return;el.classList.remove('sw');void el.offs
   const x=document.createElement('section');x.id='explore';x.setAttribute('aria-label','Explore the chamber');/* no title or lede (Sydney, Nov 23): the chamber's own headline opens it */
   t.after(x);x.append($('v-chamber'));$('v-hub').before($('v-mini'));
   /* Lead-in to the game (Sydney, Nov 17): replaces the Could you run? card. One question, one line back, then the game. Age rules only; the game itself always starts the character at 25 in 2017. */
-  const ak=document.createElement('section');ak.id='ask';ak.setAttribute('aria-label','Your age');ak.innerHTML='<h2 class="sec big">How old are you?</h2><form class="aform" id="askf"><label class="aby"><span class="alab">The year you were born</span><input id="askby" type="number" inputmode="numeric" min="1900" max="'+new Date().getFullYear()+'" placeholder="1999" autocomplete="off"></label><button type="submit" class="ago">Check</button></form><p class="aline" id="askline" aria-live="polite">Put in the year you were born.</p><p class="anote">Age rules only. Citizenship years also apply.</p><p class="abridge">Now meet someone who is 25 in 2017, and has to wait.</p>';
+  const ak=document.createElement('section');ak.id='ask';ak.setAttribute('aria-label','Your age');ak.innerHTML='<h2 class="sec big">How old are you?</h2><form class="aform" id="askf"><label for="askby">I was born in</label><span class="afield"><input id="askby" type="number" inputmode="numeric" min="1900" max="'+new Date().getFullYear()+'" placeholder="1999" autocomplete="off"><button type="submit" class="ago" aria-label="Check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></form><ol class="aladder" id="aladder">'+[[18,'Vote'],[25,'Run for the House'],[30,'Run for the Senate'],[35,'Run for President']].map(([n,t])=>'<li data-a="'+n+'"><b>'+n+'</b><span>'+t+'</span><em></em></li>').join('')+'</ol><p class="gsr" id="askline" aria-live="polite"></p><p class="anote">Age rules from the Constitution. Citizenship and residency rules also apply. There is no upper age limit.</p><button type="button" class="abridge">Now meet Maya. She is 25 in 2017, and has to wait <span aria-hidden="true">↓</span></button>';
   $('v-hub').before(ak);
   const Yr=new Date().getFullYear(),yy=n=>n===1?'1 year':n+' years';
   const askT=by=>{const A=Yr-by;if(!(by>=1900&&by<=Yr))return'Put in the year you were born.';
@@ -2090,8 +2303,10 @@ window.jmb=el=>{if(RM.matches||!el)return;el.classList.remove('sw');void el.offs
     if(A<30)return`At ${A} you can vote and run for the House. The Senate opens at 30, in ${yy(30-A)}.`;
     if(A<35)return`At ${A} you can vote and run for the House or the Senate. President opens at 35, in ${yy(35-A)}.`;
     return`At ${A} you are old enough for every seat in Congress, and for President.`};
-  const askGo=()=>{const l=$('askline'),t=askT(+$('askby').value);if(l.textContent!==t){l.textContent=t;jmb(l,700)}};
-  $('askby').oninput=()=>{const v=$('askby').value;if(v.length>=4||!v)askGo()};$('askf').onsubmit=e=>{e.preventDefault();askGo();$('askby').blur()};
+  const askGo=()=>{const by=+$('askby').value,ok=by>=1900&&by<=Yr,A=Yr-by;$('askline').textContent=ok?askT(by):'';$('ask').classList.toggle('has',ok);
+    $('aladder').querySelectorAll('li').forEach(li=>{const n=+li.dataset.a,on=ok&&A>=n;li.classList.toggle('on',on);li.querySelector('em').textContent=!ok?'':on?'You can':`In ${yy(n-A)}`})};
+  $('askby').oninput=()=>{const v=$('askby').value;if(v.length>=4||!v)askGo()};$('askf').onsubmit=e=>{e.preventDefault();askGo();$('askby').blur()};askGo();
+  ak.querySelector('.abridge').onclick=()=>showView('play');
   $('v-mini').hidden=true;
   {const io=new IntersectionObserver(en=>en.forEach(q=>{if(q.isIntersecting){ak.classList.add('in');io.disconnect();if(matchMedia('(pointer:fine)').matches&&!$('askby').value)setTimeout(()=>$('askby').focus({preventScroll:true}),900)}}),{rootMargin:'0px 0px -15% 0px'});io.observe(ak)}
   window.cfree=()=>x.scrollIntoView();
@@ -2210,4 +2425,27 @@ S.tab=null;document.body.classList.add('about');document.body.dataset.bg='chambe
   let raf=0;const upd=()=>{raf=0;let on=null;if(!document.body.classList.contains('act'))for(const [el,nf] of tracks()){if(!el.offsetParent)continue;const r=el.getBoundingClientRect();if(r.top<=1&&r.bottom>=innerHeight-1){on=[Math.max(0,Math.min(.999,-r.top/Math.max(1,r.height-innerHeight))),nf()];break}}
     M.classList.toggle('on',!!on);if(on){const [p,n]=on;bar.style.setProperty('--sp',((p*n)%1||0).toFixed(3));num.textContent=(Math.floor(p*n)+1)+' of '+n}};
   addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()}
+/* Your move (Dec 1, Sydney: the site felt hopeless): the one hopeful count in the data, members born 1981 or later, then real next steps. */
+{const n=c=>DB.data[c].filter(r=>r[6]>=1981).length,a=n(115),b=n(119);
+  $('doitlede').textContent=`In 2017, ${a} members of Congress were born in 1981 or later. In 2025, ${b} were. Seats do open, and the people who fill them start long before, close to home.`;
+  /* each link is a tile with its own Unsplash photo, in page order (credited under Sources) */
+  {const PH=['1520525003249-2b9cdda513bc','1637768316226-44d97e7d6af4','1782998307726-f93ec14eda24','1509062522246-3755977927d7','1494172961521-33799ddd43a5','1540908390241-82158ab62887','1667964267136-c0256d70b7a3','1455390582262-044cdead277a','1758876204260-bdb299fa4374','1486312338219-ce68d2c6f44d','1715036814795-615373b9903e','1686771416282-3888ddaf249b','1628717341663-0007b0ee2597','1580582932707-520aed937b7b'];
+   document.querySelectorAll('#doit .dobtn').forEach((a,i)=>{if(!PH[i])return;const f=document.createElement('span');f.className='doimg';f.setAttribute('aria-hidden','true');f.innerHTML=`<img src="https://images.unsplash.com/photo-${PH[i]}?w=640&h=400&fit=crop&auto=format&q=70" alt="" loading="lazy" decoding="async">`;a.prepend(f)})}
+  /* the chalk photo dissolves into typed characters toward the far corner */
+  {const pic=document.querySelector('#doit .dopic'),cv=pic&&pic.querySelector('canvas'),img=pic&&pic.querySelector('img');
+   const draw=()=>{const r=cv.getBoundingClientRect();if(!r.width||!img.naturalWidth)return;const d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);
+     const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);const cw=5,ch=8,cols=Math.ceil(r.width/cw),rows=Math.ceil(r.height/ch);
+     let src=img,sw=img.naturalWidth,sh=img.naturalHeight;while(sw/2>cols*1.5){const t=document.createElement('canvas');t.width=Math.round(sw/2);t.height=Math.round(sh/2);t.getContext('2d').drawImage(src,0,0,t.width,t.height);src=t;sw=t.width;sh=t.height}const o=document.createElement('canvas');o.width=cols;o.height=rows;const ox=o.getContext('2d');ox.imageSmoothingQuality='high';const F=parseFloat(getComputedStyle(pic).getPropertyValue('--f'))||.8;ox.drawImage(src,0,0,cols,rows);ox.filter='blur(6px)';ox.drawImage(o,0,0);ox.filter='none';ox.drawImage(src,Math.round(cols*(1-F)),0,Math.round(cols*F),Math.round(rows*F));const px=ox.getImageData(0,0,cols,rows).data;
+     x.fillStyle='#17191d';x.fillRect(0,0,r.width,r.height);x.font='600 8.4px "IBM Plex Mono",monospace';x.textBaseline='top';const RAMP=' .:-=+*#%@';let lo=1,hi=0;for(let k=0;k<px.length;k+=4){const L=(.299*px[k]+.587*px[k+1]+.114*px[k+2])/255;if(L<lo)lo=L;if(L>hi)hi=L}
+     for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const k=(j*cols+i)*4,a=px[k],b=px[k+1],c=px[k+2],L=Math.max(0,((.299*a+.587*b+.114*c)/255-lo)/Math.max(.01,hi-lo)),ch2=L<.4?((i+2*j)%4?' ':'.'):L<.55?':':L<.68?'+':L<.8?'#':'@';if(ch2===' ')continue;
+       x.fillStyle=`rgb(${Math.min(255,a*1.25+24)|0},${Math.min(255,b*1.25+24)|0},${Math.min(255,c*1.25+24)|0})`;x.fillText(ch2,i*cw,j*ch)}};
+   if(cv){const go=()=>(document.fonts?document.fonts.ready:Promise.resolve()).then(draw);img.complete?go():img.addEventListener('load',go);
+     let w=0;new ResizeObserver(es=>{const nw=Math.round(es[0].contentRect.width);if(nw!==w){w=nw;go()}}).observe(pic)}}
+  /* footer: links and a small copy of the gavel logo */
+  {const f=document.querySelector('.sitefoot');if(f){const lg=$('logo');if(lg){const c=lg.cloneNode(true);c.removeAttribute('id');c.setAttribute('width','28');c.setAttribute('height','28');c.setAttribute('fill','currentColor');f.querySelector('.sflogo').append(c)}
+   f.addEventListener('click',e=>{const b=e.target.closest('[data-sf]');if(!b)return;const k=b.dataset.sf;if(k==='top')scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});else showView(k==='game'?'play':'about')})}}
+  $('v-hub').after($('doit'));
+  {const f=document.querySelector('.sitefoot');if(f)$('doit').after(f)} /* the footer is its own full-width band under the sheet */
+  {let t=0;const f=()=>{t=0;const r=$('doit').getBoundingClientRect();document.body.classList.toggle('onlight',r.top<56&&r.bottom>56)};addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(f)},{passive:true})} /* dark header and rail while the bright sheet is under them */ /* the page rearranges sections at init; this keeps Your move right after the game */
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){$('doit').classList.add('in');o.disconnect()}},{threshold:.15}).observe($('doit'))}
 </script>

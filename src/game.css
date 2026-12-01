@@ -173,3 +173,102 @@ body.stitch #v-play #gs.play .gdlg,#gs.play .gdlg{top:var(--dy);bottom:auto}
 #gs canvas[data-f]{width:auto;height:150px;image-rendering:auto}#gs .gpair canvas{height:150px}@media(max-width:700px){#gs canvas[data-f],#gs .gpair canvas{height:116px}}
 #gs .pvs canvas{height:130px;width:auto}#gs .pvs canvas[data-you]{image-rendering:pixelated}@media(max-width:700px){#gs .pvs canvas{height:100px}}
 #gs .gquit{position:absolute;left:16px;bottom:16px;z-index:6;display:none;padding:7px 14px;font:400 14px var(--body);color:rgba(247,240,223,.75);background:rgba(12,16,22,.55);border:1px solid rgba(247,240,223,.25);border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}#gs .gquit:hover{color:var(--th);border-color:rgba(247,240,223,.5)}#gs.play .gquit{display:block}
+/* Chapters (Dec 1): tracker, chapter card, final table */
+#gs .gtrack{list-style:none;margin:0;padding:0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#gs .gtrack li{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;border:1px solid rgba(247,240,223,.2);font:400 14px/1 var(--body);color:rgba(247,240,223,.55)}
+#gs .gtrack li b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid currentColor;font:500 12px/1 var(--body)}
+#gs .gtrack li span{color:rgba(247,240,223,.55)}
+#gs .gtrack li.done{color:var(--th)}#gs .gtrack li.done b{background:var(--th);color:#10151b;border-color:var(--th)}
+#gs .gtrack li.cur{color:var(--th);border-color:rgba(247,240,223,.75)}
+#gs .gchap{max-width:560px;gap:18px}#gs .gchap canvas{height:150px;width:auto;image-rendering:pixelated}
+#gs .gend .glink[data-act=tree]{font:400 15px/1.4 var(--body);color:var(--th);text-decoration:underline;text-underline-offset:3px}
+#gs .gfin{max-width:760px}
+#gs .gtab{width:100%;border-collapse:collapse;font:400 15px/1.35 var(--body);color:rgba(247,240,223,.86);text-align:left}
+#gs .gtab th,#gs .gtab td{padding:10px 8px;border-bottom:1px solid rgba(247,240,223,.18);vertical-align:top}
+#gs .gtab thead th{font:400 13px/1.3 var(--body);color:rgba(247,240,223,.55)}#gs .gtab tbody th{font-weight:500;color:var(--th);white-space:nowrap}
+#gs .gtitle .gq{max-width:40ch;font:400 17px/1.4 var(--body);color:var(--th);text-align:center;margin:0 0 4px;text-shadow:0 1px 12px rgba(8,11,16,.9)}
+@media (max-width:640px){#gs .gtab thead{display:none}#gs .gtab tr{display:grid;grid-template-columns:1fr 1fr;padding:8px 0;border-bottom:1px solid rgba(247,240,223,.18)}#gs .gtab th,#gs .gtab td{border:0;padding:2px 4px}#gs .gtab tbody th{grid-column:1/-1}#gs .gtab td:nth-child(2){grid-column:1/-1}#gs .gtrack li{padding-right:10px;font-size:13px}#gs .gtrack li span{display:none}}
+#gs .gtitle .gtop{display:grid;gap:6px;justify-items:center}
+#gs .greal{font:400 15px/1.4 var(--body);color:var(--th);text-decoration:underline;text-underline-offset:3px}
+/* Dec 1: shorter, chattier game. Last election's result sits above the question; Quorum's reaction to a pick is a speech bubble. */
+.gover .gnote{font:400 14px/1.3 var(--body);color:var(--pc,var(--th));padding:6px 14px;border-radius:999px;border:1px solid rgba(247,240,223,.22)}
+.gover .gquip{position:relative;max-width:46ch;padding:14px 18px;border-radius:16px 16px 16px 4px;background:rgba(247,240,223,.1);border:1px solid rgba(247,240,223,.2);text-align:left;color:var(--th)}
+.gover .gquip b{display:block;font:600 12px/1 var(--body);color:var(--pc,var(--th));margin-bottom:6px}
+/* ---- Color round (Sydney, Dec 1: "visuals can be more colorful"). Brighter photos with a hue wash per scene, the character's ombre (--pc to --pc2) on the dialog, résumé and buttons, a color per choice (--cc), bursts on picks and on "You got in". ---- */
+.gs.play .gbg{filter:blur(9px) saturate(1.3) brightness(.68)}
+.gwash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 0% 0%,var(--w1,#ff8fb1),transparent 60%),radial-gradient(120% 90% at 100% 100%,var(--w2,#8f7bff),transparent 60%);mix-blend-mode:soft-light;opacity:.75;transition:background 1.2s,opacity .6s}
+.gs.inroom .gwash{opacity:.35}
+#gs .gdlg{border:1px solid transparent;background:linear-gradient(rgba(12,16,22,.84),rgba(12,16,22,.84)) padding-box,linear-gradient(120deg,var(--pc,#f7f0df),var(--pc2,#f7f0df)) border-box;box-shadow:0 10px 40px -8px color-mix(in srgb,var(--pc,#000) 45%,transparent)}
+#gs .gwho{background:linear-gradient(120deg,var(--pc,#f7f0df),var(--pc2,#f7f0df));color:#14171c;font-weight:600}
+#gs .gchoice button.pbtn,#gs .gover .pbtn{background:linear-gradient(120deg,var(--pc,#f7f0df),var(--pc2,#f7f0df));color:#14171c;border-color:transparent;font-weight:600}
+#gs .gchoice button.pbtn:hover,#gs .gover .pbtn:hover{filter:brightness(1.08);translate:0 -1px}
+.gmeter{height:8px;border-radius:4px}.gmeter i{background:linear-gradient(90deg,var(--pc,#f7f0df),var(--pc2,#f7f0df));box-shadow:0 0 12px var(--pc,transparent)}
+#gs .grec .grl b{display:inline-block;color:var(--pc2,var(--th));animation:gpop .6s cubic-bezier(.3,1.6,.5,1)}
+#gs .grec .gric svg{fill:var(--pc2,var(--th));opacity:1}
+/* overlays pick up the character's colors instead of plain grey glass */
+.gover.choose,.gover.res,.gover.end,.gover.cast{background:radial-gradient(90% 70% at 15% 0%,color-mix(in srgb,var(--pc,#000) 30%,transparent),transparent 70%),radial-gradient(90% 70% at 90% 100%,color-mix(in srgb,var(--pc2,#000) 26%,transparent),transparent 70%),rgba(10,13,18,.74)}
+.gover h2{background:linear-gradient(100deg,#f7f0df 20%,var(--pc2,#f7f0df) 60%,var(--pc,#f7f0df));-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.gover .gnote{color:#14171c;background:linear-gradient(120deg,var(--pc,#f7f0df),var(--pc2,#f7f0df));border:0;font-weight:500}
+/* choice cards: one color each, they deal in, flip when picked */
+#gs .gopt{--cc:#f7f0df;border-color:color-mix(in srgb,var(--cc) 55%,transparent);background:linear-gradient(165deg,color-mix(in srgb,var(--cc) 30%,transparent),color-mix(in srgb,var(--cc) 6%,transparent) 70%)}
+#gs .gopt .gico{fill:var(--cc)}#gs .gopt b{color:#fff}
+#gs .gopt:hover,#gs .gopt:focus-visible{border-color:var(--cc);background:linear-gradient(165deg,color-mix(in srgb,var(--cc) 42%,transparent),color-mix(in srgb,var(--cc) 10%,transparent) 70%);box-shadow:0 14px 40px -10px color-mix(in srgb,var(--cc) 70%,transparent)}
+#gs .gopt.on{border-color:var(--cc);background:linear-gradient(165deg,color-mix(in srgb,var(--cc) 55%,transparent),color-mix(in srgb,var(--cc) 14%,transparent) 75%);box-shadow:0 0 0 2px var(--cc),0 18px 50px -10px var(--cc)}
+#gs .gopt.on .gpv,#gs .gopt .gpv{color:var(--cc)}
+.gover .gpts{display:inline-block;font:700 28px/1 var(--body);background:linear-gradient(120deg,var(--pc,#fff),var(--pc2,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}
+.gover .gquip{border-color:color-mix(in srgb,var(--pc,#fff) 50%,transparent);background:color-mix(in srgb,var(--pc,#fff) 12%,rgba(12,16,22,.6))}
+.gfx{position:absolute;z-index:30;pointer-events:none;font:600 14px/1 'IBM Plex Mono',monospace;animation:gfx 1.6s cubic-bezier(.15,.7,.3,1) both;text-shadow:0 0 8px currentColor}
+@keyframes gfx{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}10%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r)) scale(1)}}
+@keyframes gpop{0%{scale:1}35%{scale:1.45}100%{scale:1}}
+@media (prefers-reduced-motion:no-preference){
+  #gs .gover.choose .gopt{animation:gdeal .55s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--j,0)*90ms + 80ms)}
+  #gs .gopt.on{animation:gflip .7s cubic-bezier(.3,1.3,.5,1)}
+  .gover .gpts{animation:gpop .7s cubic-bezier(.3,1.6,.5,1)}
+  .gover .gquip{animation:gbub .5s cubic-bezier(.2,1.4,.4,1) .15s both}
+  .gover h2{animation:gh2 .8s cubic-bezier(.2,1.2,.4,1) both}
+}
+@keyframes gdeal{from{opacity:0;transform:translateY(40px) rotate(calc((var(--j,0) - 1)*-6deg)) scale(.9)}}
+@keyframes gflip{0%{transform:perspective(600px) rotateY(0)}50%{transform:perspective(600px) rotateY(180deg) scale(1.06)}100%{transform:perspective(600px) rotateY(360deg)}}
+@keyframes gbub{from{opacity:0;transform:translateY(10px) scale(.92);transform-origin:0 100%}}
+@keyframes gh2{from{opacity:0;transform:translateY(16px) scale(.96)}}
+/* End cards as pictures (Sydney, Dec 1). */
+#gs .gend2,#gs .gfin2{gap:24px;max-width:680px;background:radial-gradient(100% 80% at 0 0,color-mix(in srgb,var(--pc,#000) 22%,transparent),transparent 70%),rgba(12,16,22,.7);border-color:color-mix(in srgb,var(--pc,#fff) 40%,transparent)}
+#gs .gfin2{max-width:900px;background:rgba(12,16,22,.72);border-color:rgba(247,240,223,.25)}
+.ghero{display:flex;align-items:center;gap:24px;text-align:left}.ghero canvas{flex:none;image-rendering:pixelated;filter:drop-shadow(0 8px 24px color-mix(in srgb,var(--pc,#000) 60%,transparent))}
+.ghero h2{font-size:clamp(34px,4.4vw,54px)!important;max-width:none}
+.gover .gline{margin-top:8px;font-size:16px;color:rgba(247,240,223,.75)}
+.gvis{display:grid;gap:22px;width:100%}
+.gover .gtk{font:400 clamp(20px,2.2vw,26px)/1.25 var(--serif);color:var(--th)}
+/* the four elections */
+#gs .gstrip{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:relative;width:100%}
+#gs .gstrip::before{content:"";position:absolute;left:12.5%;right:12.5%;top:13px;height:2px;background:rgba(247,240,223,.18)}
+#gs .gstrip li{position:relative;display:grid;justify-items:center;gap:5px}
+#gs .gstrip i{width:28px;height:28px;border-radius:50%;box-sizing:border-box;background:#1b2028;border:2px solid rgba(247,240,223,.35);display:grid;place-items:center}
+#gs .gstrip li.kept i::after{content:"×";font:600 15px/1 var(--body);color:rgba(247,240,223,.6)}
+#gs .gstrip li.open i{background:linear-gradient(135deg,var(--c1,var(--pc,#fff)),var(--c2,var(--pc2,#fff)));border:0;scale:1.25;box-shadow:0 0 0 6px color-mix(in srgb,var(--c1,var(--pc,#fff)) 25%,transparent),0 0 24px var(--c1,var(--pc,#fff))}
+#gs .gstrip li.na i{border-style:dashed;opacity:.35}
+#gs .gstrip span{font:500 14px/1 var(--body);color:var(--th)}#gs .gstrip small{font:400 12px/1 var(--body);color:rgba(247,240,223,.55);min-height:12px}
+#gs .gstrip li.open small{color:var(--c2,var(--pc2,var(--th)));font-weight:600}
+/* score bar with the 75 line */
+.gsbar{display:flex;align-items:center;gap:14px}.gsbar>div{flex:1;position:relative;height:12px;border-radius:6px;background:rgba(247,240,223,.14)}
+.gsbar i{position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:6px;background:linear-gradient(90deg,var(--pc,#fff),var(--pc2,#fff));box-shadow:0 0 14px var(--pc,transparent)}
+.gsbar em{position:absolute;top:-7px;bottom:-7px;width:2px;background:var(--th)}.gsbar em span{position:absolute;bottom:100%;left:50%;translate:-50% -3px;font:400 12px/1 var(--body);font-style:normal;color:rgba(247,240,223,.7)}
+.gsbar b{font:400 32px/1 var(--serif);color:var(--th);min-width:2ch;text-align:right}
+/* finale: three character cards */
+#gs .gfcards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%}
+#gs .gfc{display:grid;justify-items:center;gap:8px;padding:20px 14px 16px;border-radius:18px;border:1px solid color-mix(in srgb,var(--c1) 45%,transparent);background:linear-gradient(170deg,color-mix(in srgb,var(--c1) 26%,transparent),color-mix(in srgb,var(--c2) 6%,transparent) 75%)}
+#gs .gfc canvas{image-rendering:pixelated;margin-bottom:4px}
+#gs .gfc>b{font:500 15px/1 var(--body);color:var(--th)}
+#gs .gfc .gfend{font:400 26px/1.05 var(--serif);background:linear-gradient(100deg,#fff,var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
+#gs .gfc.in{border-color:var(--c1);box-shadow:0 0 0 2px var(--c1),0 20px 50px -14px var(--c1)}
+#gs .gfc .gstrip span{font-size:12px}#gs .gfc .gstrip small{display:none}#gs .gfc .gstrip i{width:22px;height:22px}#gs .gfc .gstrip::before{top:10px}
+#gs .gfc>small{font:400 13px/1.3 var(--body);color:rgba(247,240,223,.65);margin-top:6px}
+@media (prefers-reduced-motion:no-preference){
+  #gs .gend2 .gstrip li,#gs .gfc{animation:gdeal .55s cubic-bezier(.2,1.3,.4,1) both}
+  #gs .gend2 .gstrip li:nth-child(2){animation-delay:.12s}#gs .gend2 .gstrip li:nth-child(3){animation-delay:.24s}#gs .gend2 .gstrip li:nth-child(4){animation-delay:.36s}
+  #gs .gfc:nth-child(2){animation-delay:.12s}#gs .gfc:nth-child(3){animation-delay:.24s}
+  .gsbar i{animation:gfill 1.2s cubic-bezier(.2,.8,.2,1) .4s both}
+}
+@keyframes gfill{from{width:0}}
+@media (max-width:700px){.ghero{flex-direction:column;text-align:center;gap:12px}#gs .gfcards{grid-template-columns:1fr}#gs .gfc{grid-template-columns:auto 1fr;justify-items:start;text-align:left;column-gap:14px}#gs .gfc canvas{grid-row:span 4}#gs .gfc .gstrip{grid-column:2}}
+@media (max-width:700px){#gs .gover.end{padding-bottom:72px}}
