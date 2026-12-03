@@ -329,3 +329,63 @@ body.stitch #v-play #gs.play .gdlg,#gs.play .gdlg{top:var(--dy);bottom:auto}
 #gs .gsnd .x{display:none}#gs .gsnd.off .x{display:inline}#gs .gsnd.off .w1,#gs .gsnd.off .w2{display:none}
 @media (max-width:700px){#gs .gsnd span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#gs .gsnd{padding:8px}}
 #gs .ghero .gline{display:block}
+/* Seat race in the résumé box, guess hint, best-pick verdict, ending "why" (Sydney, Dec 2) */
+#gs .gseat{display:flex;align-items:center;justify-content:space-between;gap:12px;font:400 14px/1.2 var(--body)}
+#gs .gseat>span{opacity:.7}
+#gs .gseat ol{display:flex;gap:10px;margin:0;padding:0;list-style:none}
+#gs .gseat li{display:grid;justify-items:center;gap:2px}
+#gs .gseat li i{width:12px;height:12px;border-radius:50%;border:1.5px dashed rgba(247,240,223,.4);box-sizing:border-box}
+#gs .gseat li small{font:400 10.5px/1 var(--body);opacity:.6}
+#gs .gseat li.kept i{border:0;background:#ffc65c}
+#gs .gseat li.open i{border:0;background:#7ff0c4;box-shadow:0 0 10px #7ff0c4}
+#gs .gseat li.next i{border:1.5px solid var(--th);animation:gnext 1.4s ease-in-out infinite}
+@keyframes gnext{50%{transform:scale(1.25)}}
+#gs .grule{margin:0;font:400 12.5px/1.3 var(--body);opacity:.8}
+#gs .ghint{margin:-6px 0 0;font:400 15px/1.4 var(--body);color:rgba(247,240,223,.75)}
+#gs .gopt .gpv em{display:block;font-style:normal;font-weight:400;opacity:.85}
+#gs .gopt.best{border-color:#7ff0c4;opacity:1}
+#gs .gopt.best:not(.on){opacity:.85}
+#gs .gverd{margin:0;font:500 15px/1.3 var(--body);color:rgba(247,240,223,.8)}#gs .gverd.yes{color:#7ff0c4}
+#gs .gwhy{margin:0;max-width:46ch;font:400 17px/1.45 var(--body);color:var(--th)}
+@media (prefers-reduced-motion:reduce){#gs .gseat li.next i{animation:none}}
+#gs .gwhy,#gs .grule{display:block}#gs .gwhy b,#gs .grule b{display:inline}
+/* Dec 2: player card (left) and seat-holder card (right) share one layout: picture, name, three stats */
+#gs .gfoe{display:block;padding:10px 14px;bottom:auto;height:auto;border-radius:12px;background:rgba(12,16,22,.7)}
+#gs .gpc{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;border:0;padding:0;text-align:left}
+#gs .gpc .gpic{width:52px!important;height:auto!important;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;image-rendering:pixelated;border-radius:6px;background:rgba(0,0,0,.35)}
+#gs .gpc img.gpic{image-rendering:auto}
+#gs .gpc>div{display:grid;gap:2px;border:0;padding:0;font:inherit}
+#gs .gpc .gpl{font:400 12px/1.2 var(--body);opacity:.7}
+#gs .gpc b{font:600 15px/1.2 var(--body);animation:none}
+#gs .gpc dl{margin:4px 0 0;display:grid;grid-template-columns:auto auto;gap:2px 14px}
+#gs .gpc dl div{display:contents}
+#gs .gpc dt{font:400 12.5px/1.3 var(--body);opacity:.7}
+#gs .gpc dd{margin:0;font:600 13px/1.3 var(--body);text-align:right}
+#gs .grec .gpc{margin-bottom:4px}
+#gs .gfoe.open b{text-decoration:line-through;opacity:.6}#gs .gfoe.open .gpl{color:#7ff0c4;opacity:1;font-weight:600}
+@media (max-width:700px){#gs .gfoe{padding:8px 10px;width:calc(50% - 22px);top:calc(var(--fy) + 90px)}#gs .gfoe .gpl{display:block}
+  #gs .grec{margin-top:12px;width:calc(50vw - 30px);max-width:180px;padding:8px 10px}#gs .grec .gmeter{width:100%}
+  #gs .gpc{grid-template-columns:1fr;gap:6px}#gs .gpc .gpic{width:30px!important}#gs .gpc dl{gap:1px 8px}#gs .gpc dt,#gs .gpc dd{font-size:11.5px}}
+#gs .gold3{list-style:none;margin:20px 0 22px;padding:0;display:grid;gap:12px;text-align:left;max-width:620px;margin-inline:auto}
+#gs .gold3 li{display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:16px;align-items:baseline;padding-top:12px;border-top:1px solid rgba(247,240,223,.18)}
+#gs .gold3 b{font:400 28px/1.1 var(--serif,'Instrument Serif',serif);color:#ffc65c}
+#gs .gold3 span{font:400 15px/1.45 var(--body)}
+@media (max-width:560px){#gs .gold3 li{grid-template-columns:1fr;gap:4px}}
+/* Dec 2, later: year top center, the two cards level and the same width, progress in its own card under yours */
+#gs .ghud{top:var(--fy);right:var(--hx);pointer-events:none}
+#gs .ghud>*{pointer-events:auto}
+#gs #gage{position:absolute;left:0;right:0;top:calc(var(--yb) + 10px);margin:0;text-align:center;font:500 13px/1.2 var(--body);letter-spacing:0;text-transform:none;opacity:.8;pointer-events:none}
+#gs .grec{margin:0;padding:0;border:0;background:none;display:grid;gap:10px;width:240px;max-width:none}
+#gs .grec .gbox,#gs .gfoe{box-sizing:border-box;width:240px;padding:12px 14px;border-radius:12px;border:1px solid rgba(247,240,223,.25);background:rgba(12,16,22,.72)}
+#gs .gfoe{border-color:rgba(255,198,92,.45)}
+#gs .grec .gbox.gprog{display:grid;gap:8px}
+#gs .grec .gbox .gmeter{width:100%}
+#gs .grec .gpc{margin:0}
+@media (max-width:700px){
+  #gs .ghud,#gs .gfoe{top:calc(var(--fy) + var(--yb) + 34px)}
+  #gs #gage{top:calc(-1 * 24px)}
+  #gs .grec,#gs .grec .gbox,#gs .gfoe{width:calc(50vw - 34px)}
+  #gs .grec .gbox,#gs .gfoe{padding:8px 10px}
+  #gs .grec{margin-top:0}
+}
+#gs .gpc dd{white-space:nowrap}

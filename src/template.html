@@ -1350,6 +1350,9 @@ body.menu #smeter{opacity:0!important;pointer-events:none}
 @keyframes mrise{from{opacity:0;transform:translateY(14px)}}
 @media(prefers-reduced-motion:reduce){body.stitch.menu .top .nav .mgrp>*{animation:none}body.stitch.menu .top .nav .mjump button{transition:none}}
 @media(max-width:760px){body.stitch.menu .top .nav{grid-template-columns:1fr;place-content:start stretch;gap:40px;padding:84px 20px 40px}body.stitch.menu .top .nav .mjump button{padding:14px 44px 14px 0}body.stitch.menu .top .nav .mjump button:hover{padding-left:0}}
+/* Round 53 (Dec 2): Safari does not clip blurred layers to a rounded overflow:hidden box, so the stage photo spilled past the window's edge. clip-path clips reliably; the outer shadow goes with it. */
+#v-play .gs{clip-path:inset(0 round 28px)}
+@media (max-width:760px){#v-play .gs{clip-path:inset(0 round 20px)}}
 </style>
 
 <canvas id="abg" aria-hidden="true"></canvas>
