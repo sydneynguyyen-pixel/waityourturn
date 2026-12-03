@@ -272,3 +272,60 @@ body.stitch #v-play #gs.play .gdlg,#gs.play .gdlg{top:var(--dy);bottom:auto}
 @keyframes gfill{from{width:0}}
 @media (max-width:700px){.ghero{flex-direction:column;text-align:center;gap:12px}#gs .gfcards{grid-template-columns:1fr}#gs .gfc{grid-template-columns:auto 1fr;justify-items:start;text-align:left;column-gap:14px}#gs .gfc canvas{grid-row:span 4}#gs .gfc .gstrip{grid-column:2}}
 @media (max-width:700px){#gs .gover.end{padding-bottom:72px}}
+/* Highlights and the seat holder as opponent (Sydney, Dec 1). One color per kind, everywhere:
+   you = your generation color, seat holder = warm gold (not red or blue, so it never reads as party), numbers = bright white, points = mint. */
+#gs .hy{color:var(--pc2,#f7f0df);font-weight:600}
+#gs .ho{color:#ffc65c;font-weight:600}
+#gs .hn{color:#fff;font-weight:600;background:linear-gradient(transparent 62%,rgba(255,255,255,.16) 62%);padding:0 1px}
+#gs .hp{color:#7ff0c4;font-weight:600}
+#gs .gdlg p b{font-weight:600}
+.gover.rival{background:radial-gradient(80% 70% at 10% 10%,color-mix(in srgb,var(--pc,#000) 32%,transparent),transparent 70%),radial-gradient(80% 70% at 92% 90%,rgba(255,170,60,.28),transparent 70%),rgba(8,10,14,.74);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#gs .grival{display:grid;gap:22px;justify-items:center;text-align:center;color:var(--th);max-width:720px;width:100%;padding:28px 24px;border-radius:22px;border:1px solid rgba(247,240,223,.22);background:rgba(12,16,22,.55)}
+#gs .grival>.mono{font:500 13px/1 var(--body)!important;letter-spacing:.08em;text-transform:uppercase;color:#ffc65c!important}
+#gs .gvs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:28px;width:100%}
+#gs .gvs figure{margin:0;display:grid;justify-items:center;gap:10px}
+#gs .gvs figure:first-child{animation:gvin .7s cubic-bezier(.2,1.2,.4,1) both;--dx:-60px}
+#gs .gvs figure:last-child{animation:gvin .7s .12s cubic-bezier(.2,1.2,.4,1) both;--dx:60px}
+#gs .gvs canvas{height:150px;width:auto}
+#gs .gvs figure:last-child canvas{filter:drop-shadow(0 0 18px rgba(255,190,80,.35))}
+#gs .gvs figcaption{display:grid;gap:2px}
+#gs .gvs figcaption b{font:600 20px/1.2 var(--body)}
+#gs .gvs figcaption span{font:400 40px/1 var(--serif)}
+#gs .gvx{font:italic 400 64px/1 var(--serif);background:linear-gradient(135deg,var(--pc2,#fff),#ffc65c);-webkit-background-clip:text;background-clip:text;color:transparent;animation:gvx .6s .45s cubic-bezier(.3,1.8,.5,1) both}
+#gs .gvbars{display:grid;gap:12px;width:100%}
+#gs .gvb{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;align-items:center}
+#gs .gvl{grid-column:1/-1;font:400 14px/1 var(--body);color:rgba(247,240,223,.65)}
+#gs .gvt{display:flex;align-items:center;gap:8px;height:14px;justify-content:flex-end}
+#gs .gvt.foe{justify-content:flex-start}
+#gs .gvt i{display:block;height:10px;border-radius:5px;width:var(--w);min-width:3px;background:linear-gradient(90deg,#ffc65c,#ff9f43);animation:gvbar 1s .7s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+#gs .gvt i.you{background:linear-gradient(90deg,var(--pc,#fff),var(--pc2,#fff));transform-origin:right}
+#gs .gvt b{font:600 15px/1 var(--body)}#gs .gvt.foe b{color:#ffc65c}#gs .gvt:not(.foe) b{color:var(--pc2,#fff)}
+#gs .gvn{font:400 17px/1.45 var(--body);margin:0}
+@keyframes gvin{from{opacity:0;transform:translateX(var(--dx)) scale(.9)}}
+@keyframes gvx{from{opacity:0;transform:scale(2.4) rotate(-8deg)}}
+@keyframes gvbar{from{transform:scaleX(0)}}
+/* seat-holder badge under the résumé */
+#gs .gfoe{margin-top:8px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline;width:max-content;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,198,92,.45);background:rgba(12,16,22,.7)}
+#gs .gfoe:empty{display:none}
+#gs .gfoe span{font:400 12.5px/1.2 var(--body);opacity:.7;grid-row:1/3}
+#gs .gfoe b{font:600 15px/1.2 var(--body);color:#ffc65c}
+#gs .gfoe small{font:400 12.5px/1.2 var(--body);opacity:.75}
+#gs .gfoe.hit{animation:gfhit .5s ease}
+#gs .gfoe.open{border-color:#7ff0c4}#gs .gfoe.open b{text-decoration:line-through;opacity:.6}#gs .gfoe.open small{color:#7ff0c4;opacity:1;font-weight:600}
+@keyframes gfhit{20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
+@media (max-width:700px){#gs .gvs{gap:12px}#gs .gvs canvas{height:104px}#gs .gvx{font-size:40px}#gs .gvs figcaption span{font-size:30px}#gs .grival{padding:20px 14px;gap:16px}.gover.rival{padding-top:64px}}
+@media (prefers-reduced-motion:reduce){#gs .gvs figure,#gs .gvx,#gs .gvt i,#gs .gfoe.hit{animation:none}}
+#gs .gnote .ho{color:#7a4500}#gs .gnote .hn{color:inherit;background:none;padding:0}
+#gs .gvs figure{align-self:end}
+/* Seat-holder badge top right, opposite the résumé (Sydney, Dec 1), in place of the 75+ row */
+#gs .gfoe{position:absolute;right:var(--hx);top:var(--fy);margin:0;z-index:2}
+#gs .ghud[hidden]+.gfoe,#gs.inroom .gfoe,#gs:not(.play) .gfoe{display:none}
+@media (max-width:700px){#gs .gfoe{top:calc(var(--fy) + 44px);padding:6px 10px}#gs .gfoe span{display:none}}
+/* Sound toggle, bottom right of the stage (Sydney, Dec 1) */
+#gs .gsnd{position:absolute;right:16px;bottom:16px;z-index:6;display:flex;align-items:center;gap:6px;padding:7px 14px 7px 10px;font:400 14px var(--body);color:rgba(247,240,223,.75);background:rgba(12,16,22,.55);border:1px solid rgba(247,240,223,.25);border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer}
+#gs .gsnd:hover{color:var(--th);border-color:rgba(247,240,223,.5)}
+#gs .gsnd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#gs .gsnd svg path:first-child{fill:currentColor;stroke:none}
+#gs .gsnd .x{display:none}#gs .gsnd.off .x{display:inline}#gs .gsnd.off .w1,#gs .gsnd.off .w2{display:none}
+@media (max-width:700px){#gs .gsnd span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#gs .gsnd{padding:8px}}
+#gs .ghero .gline{display:block}

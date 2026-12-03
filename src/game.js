@@ -24,6 +24,30 @@ Object.values(DB.game).forEach(g=>{const su=g[2]&&g[3]&&inC[g[2]].get(g[3]);if(s
 const line75=c=>{const n=n75(c),o=n75(115),y=startYear(c);return `${n} members ${y===2025?'were':'are'} 75 or older${y===2025?' in 2025':''}, ${n>o?'up from':n<o?'down from':'the same as'} ${o} in 2017.`};
 const page=c=>startYear(c)-C.by,chName=k=>k==='H'?'House':'Senate';
 const sleep=ms=>new Promise(r=>setTimeout(r,RM.matches?0:ms));
+/* ---- Sound (Sydney, Dec 1): every effect is synthesized with Web Audio, so there are no audio files to load or license.
+   On by default; the speaker button on the stage turns it off and the choice is remembered (localStorage wyt-sound).
+   Browsers only allow audio after a click, so nothing plays until the player first clicks in the game. ---- */
+const SND=(()=>{let ac=null,out=null,on=true,lb=0;try{on=localStorage.getItem('wyt-sound')!=='off'}catch(e){}
+  const ctx=()=>{if(!on)return null;if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A();out=ac.createGain();out.gain.value=.5;out.connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac};
+  const tone=(f,d=.12,{type='sine',v=.2,at=0,to=0}={})=>{const a=ctx();if(!a)return;const t=a.currentTime+at,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.02)};
+  const noise=(d=.1,{v=.15,at=0,f=1200,q=1,type='bandpass'}={})=>{const a=ctx();if(!a)return;const t=a.currentTime+at,n=Math.max(1,a.sampleRate*d|0),b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=Math.random()*2-1;const sr=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();sr.buffer=b;fl.type=type;fl.frequency.value=f;fl.Q.value=q;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);sr.connect(fl).connect(g).connect(out);sr.start(t)};
+  const arp=(fs,step=.07,o={})=>fs.forEach((f,i)=>tone(f,o.d||.22,{...o,at:(o.at||0)+i*step}));
+  return{
+    blip(){const n=performance.now();if(n-lb<60)return;lb=n;tone(560+Math.random()*140,.045,{type:'triangle',v:.06})}, /* Quorum's voice while text types */
+    tap(){tone(700,.05,{type:'triangle',v:.07})},
+    pick(){arp([523,659,784],.06,{type:'triangle',v:.13})},
+    pts(){arp([784,988,1319],.05,{v:.11,d:.18})},
+    step(){noise(.035,{v:.05,f:800,q:2})},
+    flap(){noise(.08,{v:.045,f:2400,q:.6})},
+    ballot(){noise(.1,{v:.14,f:320,type:'lowpass'});tone(150,.12,{v:.12,to:80})},
+    kept(){tone(392,.18,{type:'square',v:.05});tone(294,.32,{type:'square',v:.05,at:.17})},
+    open(){arp([523,659,784,1047],.09,{type:'triangle',v:.14,d:.35})},
+    vs(){tone(110,.7,{type:'sawtooth',v:.1,to:50});noise(.45,{v:.12,f:500,type:'lowpass'})},
+    win(){arp([523,659,784,1047,1319,1568],.08,{type:'triangle',v:.14,d:.4});arp([2093,2637,3136],.06,{at:.55,v:.05,d:.25})},
+    lose(){arp([440,392,349,294],.15,{type:'triangle',v:.11,d:.4})},
+    get on(){return on},
+    set(v){on=v;try{localStorage.setItem('wyt-sound',v?'on':'off')}catch(e){}if(!v){if(ac)ac.suspend()}else ctx()}}})();
+const sndUI=()=>{const b=E('gsnd');if(!b)return;b.setAttribute('aria-pressed',SND.on);b.querySelector('span').textContent=SND.on?'Sound on':'Sound off';b.classList.toggle('off',!SND.on)};
 const pc=()=>GC[gi(C.by)],rnd=i=>{const x=Math.sin(i*127.1)*43758.5453;return x-Math.floor(x)};
 
 /* ---- stitches ---- */
@@ -63,6 +87,10 @@ const DOOR=chart(['...........w...........','.........wwWww.........','.......ww
 function signSp(t){const s=text(t),w=s.w+4,cells=s.cells.map(([x,y,v,c])=>[x+2,y+2,v,c]);
   for(let x=0;x<w;x++)cells.push([x,0,1,TH],[x,10,1,TH]);for(let y=1;y<10;y++)cells.push([0,y,1,TH],[w-1,y,1,TH]);for(let y=11;y<17;y++)cells.push([w>>1,y,2,P0.t]);return{w,h:17,cells}}
 const BIRD=['...www........','...www........','...aaa........','..wwwww.......','...gggg.......','.yygdgg.......','...gggg.......','...aagggg.....','...ggggggggg..','...gggGGGGggg.','....ggGGGGgggg','.....ggggggg..','......y..y....','.....yy.yy....'];
+/* Quorum in flight, facing the way you walk: wings up and wings down */
+const FLY=[['......GG.......','......GGG......','.......GGG.....','........GG..ww.','.gg...ggggwwwdy','..gggggggggwwyy','...gggggggggg..','....gggggg.....'],
+  ['...............','...............','...............','............ww.','.gg...ggggwwwdy','..gggggggggwwyy','...ggGGGGggggg.','.....GGGGG.....','......GGG......']];
+const flySp=f=>chart(FLY[f],{...P0,a:pc()});
 const birdSp=open=>chart(BIRD.map((r,i)=>open&&i===6?'.yy'+r.slice(3):r),{...P0,a:pc()});
 // the candidate: a 16 x 27 chart built in layers (head, outfit, face, hair, extra). Big head, small body, formal wear.
 const HEAD=['................','................','................','....ssssssss....','...ssssssssss...','..ssssssssssss..','..ssssssssssss..','..ssssssssssss..','..sssdssssdsss..','..sssdssssdsss..','..sbbssssssbbs..','..ssssssssssss..','...ssssssssss...','....ssssssss....','.......ss.......'];
@@ -109,7 +137,7 @@ function size(){const gs=E('gs'),W=gs.clientWidth,T=parseFloat(getComputedStyle(
   const gy=Math.min(rows-Math.ceil((W<700?214:178)/cell),Math.round(rows*.58));Object.assign(V,{ox,oy,cell,cols,rows,gy,cx:Math.round(cols*.2)}); /* the ground sits a little above the middle, with the dialogue right under it (Sydney's class: too much empty space above) */
   gs.style.setProperty('--dy',oy+(gy+5)*cell+'px');gs.style.setProperty('--bt',oy+(gy-40)*cell+'px');gs.style.setProperty('--bb',oy+(gy+4)*cell+'px');
   cv.width=cols*cell*d;cv.height=rows*cell*d;cv.style.cssText=`width:${cols*cell}px;height:${rows*cell}px;left:${ox}px;top:${oy}px;--cell:${cell}px`;
-  gs.style.setProperty('--hx',ox+3*cell+'px');gs.style.setProperty('--hy',oy+12*cell+'px');G.dirty=true}
+  gs.style.setProperty('--hx',ox+3*cell+'px');gs.style.setProperty('--hy',oy+12*cell+'px');gs.style.setProperty('--fy',oy+3*cell+'px');G.dirty=true}
 // the ending picture: everyone who took an opened seat, in three age groups. One figure (a head stitch over a body stitch) per person; your group is in your color.
 const GROUPS=[['Under 35',a=>a<35],['35 to 49',a=>a<50],['50 or older',()=>true]].map(([t,f],i,all)=>({t,n:SUCC.filter(a=>f(a)&&!all.slice(0,i).some(g=>g[1](a))).length}));
 const myGroup=a=>a<35?0:a<50?1:2;
@@ -128,12 +156,12 @@ function items(now){crowdKey();let on75=false;const {cols,rows,gy,cx}=V,it=[],t=
   else if(E('gs').classList.contains('inroom'));
   else if(G.mode==='world'){const w0=Math.floor(G.wx),sx=x=>cx+x-w0;
     it.push({sp:text(String(G.year)),x:3,y:3});
-    if(G.char&&G.year>=2017){const c=Math.min(119,115+Math.floor((G.year-2017)/2)),n=n75(c),b=n75(115),per=18,y0=cols>=96?5:24,X=i=>cols-3-per*2+(i%per)*2+1,Y=i=>y0+(i/per|0)*2,row=(i0,i1)=>{const cs=[];for(let i=i0;i<i1;i++)cs.push([X(i),Y(i),2,TH]);return{w:cols,h:rows,cells:cs}};
-      it.push({sp:row(0,Math.min(n,b)),x:0,y:0,a:.5});if(n>b)it.push({sp:row(b,n),x:0,y:0}); // one X per member 75 or older; the ones added since 2017 are brighter
-      const l=E('g75'),tx=`${n} members are 75 or older`+(n>b?` · ${n-b} more than in 2017`:'');if(l.textContent!==tx)l.textContent=tx;l.style.cssText=`right:${V.ox+3*V.cell}px;top:${V.oy+y0*V.cell-22}px`;on75=true}
+    /* The row of one X per member 75 or older was cut (Sydney, Dec 1: it added little); the seat-holder badge sits top right instead. Quorum still says the 75+ count after the 2020 election. */
     if(G.vote){const b=WORLD.find(p=>p.r===G.vote.r);for(let i=0;i<3;i++){const k=(now-G.vote.t0-i*300)/700;if(k>=0&&k<1)it.push({sp:BALLOT,x:sx(b.x)+4,y:gy-21+Math.floor(k*12)})}}
+    /* Quorum flies behind the candidate on the walk (class feedback, Dec 1) and lands beside them when they stop. Pushed after the candidate: the first item to claim a cell wins, so the candidate covers the overlap and Quorum reads as behind. */
     if(G.char)it.push({sp:charSp(C,G.walk?1+t%2:0,!G.walk&&t%26===0),x:cx-8,y:gy-27});
-    if(G.bird)it.push({sp:birdSp(G.talk&&t%2===0),x:cx+10,y:gy-14-(G.walk?t%2:0)});
+    if(G.bird&&G.walk)it.push({sp:flySp(t%2),x:cx-20,y:gy-31+(RM.matches?0:Math.round(Math.sin(now/260)*1.5))});
+    if(G.bird&&!G.walk)it.push({sp:birdSp(G.talk&&t%2===0),x:cx+10,y:gy-14});
     WORLD.forEach(p=>{const sp=p.sp||boxSp(pc()),x=sx(p.x);if(x>-sp.w&&x<cols)it.push({sp,x,y:gy-sp.h})});
     const gr=[];for(let x=0;x<cols;x++){gr.push([x,0,1,TH]);if(((x+w0)%8+8)%8<4)gr.push([x,2,1,TH])}it.push({sp:{w:cols,h:3,cells:gr},x:0,y:gy,a:.6});}
   else if(G.mode==='crowd'){const g=crowdGeo(),me=myGroup(G.crowd),cs=[],mine=[];
@@ -168,27 +196,32 @@ const CC={leg:'#8f7bff',law:'#7fc4ff',biz:'#ffb552',staff:'#3fd0a8',mayor:'#ff83
 const WASH=[['#ff8fb1','#8f7bff'],['#ffb552','#ff5fa2'],['#3fd0a8','#7fc4ff'],['#8f7bff','#ff83bc'],['#ff8a3d','#ffe066']];
 function walk(to,year){return new Promise(res=>{const run=G.run,from=G.wx,dur=RM.matches?0:Math.min(2400,Math.abs(to-from)*32);
   if(!dur){setWx(to);if(year)setYear(year);return res()}
-  G.walk=true;const t0=performance.now();let ticked=false;
-  const step=now=>{if(run!==G.run){G.walk=false;return}const p=Math.min(1,(now-t0)/dur),e=p<.5?2*p*p:1-(-2*p+2)**2/2;setWx(from+(to-from)*e);
+  G.walk=true;const t0=performance.now();let ticked=false,ns=0;
+  const step=now=>{if(run!==G.run){G.walk=false;return}const p=Math.min(1,(now-t0)/dur),e=p<.5?2*p*p:1-(-2*p+2)**2/2;setWx(from+(to-from)*e);if(now-t0>=ns){ns+=280;SND.step();if((ns/280)%2===0&&G.bird)SND.flap()}
     if(year&&!ticked&&p>.5){ticked=true;setYear(year)}
     if(p<1)requestAnimationFrame(step);else{G.walk=false;G.dirty=true;res()}};requestAnimationFrame(step)})}
 
+/* Highlights (Sydney, Dec 1: key facts should be color coded so a skim gets them): {y|you}, {o|the seat holder}, {n|a number or year}, {p|points}. Same colors in every line and card. */
+const HL=/\{([yonp])\|([^}]*)\}/g,plain=s=>String(s).replace(HL,'$2'),hl=s=>esc(s).replace(HL,(_,k,t)=>`<b class="h${k}">${t}</b>`);
+const segs=s=>{s=String(s);const out=[];let i=0;s.replace(HL,(m,k,t,at)=>{if(at>i)out.push(['',s.slice(i,at)]);out.push([k,t]);i=at+m.length;return m});if(i<s.length)out.push(['',s.slice(i)]);return out};
+const typed=(sg,n)=>{let p=0;return sg.map(([k,t])=>{const v=t.slice(0,Math.max(0,n-p)),r=t.slice(v.length);p+=t.length;const h=esc(v)+(r?`<span class="gghost">${esc(r)}</span>`:'');return k?`<b class="h${k}">${h}</b>`:h}).join('')};
+const Y=s=>`{y|${s}}`,O=s=>`{o|${s}}`,N=s=>`{n|${s}}`,P=s=>`{p|${s}}`;
 /* ---- dialogue: typewriter text, tap anywhere to finish the line, then pick a button ---- */
 function say(who,text,choices=['Next']){return new Promise(res=>{const run=G.run,box=E('gdlg'),t=E('gtext'),ch=E('gchoice');
-  box.hidden=false;E('gwho').textContent=who;E('gsr').textContent=who+': '+text;let i=0,done=false,iv=0;
+  box.hidden=false;E('gwho').textContent=who;E('gsr').textContent=who+': '+plain(text);let i=0,done=false,iv=0;const sg=segs(text),L=plain(text).length;
   G.talk=who==='Quorum';
   /* Full size from the start: untyped text is invisible and the buttons are already in place, so nothing moves under the pointer. */
-  const show=n=>{t.innerHTML=esc(text.slice(0,n))+'<span class="gghost">'+esc(text.slice(n))+'</span>'};show(0);
+  const show=n=>{t.innerHTML=typed(sg,n)};show(0);
   ch.innerHTML=choices.map((c,j)=>`<button class="${j||choices.length>1?'':'pbtn'}" data-j="${j}" tabindex="-1">${esc(c)}</button>`).join('');ch.classList.add('gwait');
-  const fin=()=>{if(done)return;done=true;clearInterval(iv);show(text.length);G.talk=false;G.dirty=true;ch.classList.remove('gwait');ch.querySelectorAll('button').forEach(b=>b.removeAttribute('tabindex'));ch.querySelector('button').focus({preventScroll:true})};
+  const fin=()=>{if(done)return;done=true;clearInterval(iv);show(L);G.talk=false;G.dirty=true;ch.classList.remove('gwait');ch.querySelectorAll('button').forEach(b=>b.removeAttribute('tabindex'));ch.querySelector('button').focus({preventScroll:true})};
   box.onclick=e=>{const b=e.target.closest('button[data-j]');if(!done)return fin();if(b){box.onclick=null;return res(+b.dataset.j)}if(choices.length===1){box.onclick=null;res(0)}};
-  if(RM.matches)fin();else iv=setInterval(()=>{if(run!==G.run)return clearInterval(iv);i++;show(i);if(i>=text.length)fin()},20)})}
+  if(RM.matches)fin();else iv=setInterval(()=>{if(run!==G.run)return clearInterval(iv);i++;show(i);if(/\S/.test(plain(text)[i-1]||''))SND.blip();if(i>=L)fin()},20)})}
 const q=(t,c)=>say('Quorum',t,c),hideDlg=()=>E('gdlg').hidden=true;
 /* Quorum talks without a button: the line types out, stays a moment, then moves on by itself; a tap skips (Sydney, Dec 1: too many clicks). */
-function blurt(text,ms=1600){return new Promise(res=>{const box=E('gdlg'),t=E('gtext'),run=G.run;box.hidden=false;E('gwho').textContent='Quorum';E('gsr').textContent='Quorum: '+text;E('gchoice').innerHTML='';
-  let i=0,end=0;const fin=()=>{if(end)return;end=1;clearInterval(iv);t.innerHTML=esc(text);G.talk=false;G.dirty=true;tm=setTimeout(go,RM.matches?ms+600:ms)},go=()=>{clearTimeout(tm);box.onclick=null;res()};let tm=0;
-  t.innerHTML='<span class="gghost">'+esc(text)+'</span>';G.talk=true;box.onclick=()=>end?go():fin();
-  const iv=RM.matches?0:setInterval(()=>{if(run!==G.run)return clearInterval(iv);i++;t.innerHTML=esc(text.slice(0,i))+'<span class="gghost">'+esc(text.slice(i))+'</span>';if(i>=text.length)fin()},18);if(RM.matches)fin()})}
+function blurt(text,ms=1600){return new Promise(res=>{const box=E('gdlg'),t=E('gtext'),run=G.run;box.hidden=false;E('gwho').textContent='Quorum';E('gsr').textContent='Quorum: '+plain(text);E('gchoice').innerHTML='';const sg=segs(text),L=plain(text).length;
+  let i=0,end=0;const fin=()=>{if(end)return;end=1;clearInterval(iv);t.innerHTML=typed(sg,L);G.talk=false;G.dirty=true;tm=setTimeout(go,RM.matches?ms+600:ms)},go=()=>{clearTimeout(tm);box.onclick=null;res()};let tm=0;
+  t.innerHTML=typed(sg,0);G.talk=true;box.onclick=()=>end?go():fin();
+  const iv=RM.matches?0:setInterval(()=>{if(run!==G.run)return clearInterval(iv);i++;t.innerHTML=typed(sg,i);if(/\S/.test(plain(text)[i-1]||''))SND.blip();if(i>=L)fin()},18);if(RM.matches)fin()})}
 function over(html,cls=''){const o=E('gover');o.className='gover '+cls;o.innerHTML=html;o.hidden=false;o.onclick=null;o.scrollTop=0;E('gs').classList.toggle('inroom',cls==='room'||cls==='end');G.dirty=true;paint();
   if(cls!=='create'){const b=o.querySelector('.pbtn');if(b)b.focus({preventScroll:true})}}
 const unover=()=>{E('gover').hidden=true;E('gover').innerHTML='';E('gs').classList.remove('inroom');G.dirty=true};
@@ -202,7 +235,7 @@ function paint(){document.querySelectorAll('#gover canvas[data-q]').forEach(cv=>
   /* member portraits use the site's ASCII portrait (24 x 30, ten shades, normalized per face), which reads far better than stitched blocks */
   document.querySelectorAll('#gover canvas[data-f]').forEach((cv,i)=>{const d=cv.dataset;if(GRID[d.f]){face(cv,{bg:d.f,g:gi(+d.by)},'game'+i,24,30,6);reveal(cv,d.f)}else drawSp(cv,faceSp(d.f,+d.by,24),+d.c||4,true)});
   /* your character beside a member portrait is drawn at the portrait's height, so the two read as a pair */
-  document.querySelectorAll('#gover canvas[data-t],#gover canvas[data-you]').forEach(cv=>{const d=cv.dataset,pf=d.you&&cv.closest('.gpair,.pvs')?.querySelector('canvas[data-f]'),ph=pf&&pf.getBoundingClientRect().height,cell=ph?Math.max(4,Math.round(ph/15)):+d.c||4;
+  document.querySelectorAll('#gover canvas[data-t],#gover canvas[data-you]').forEach(cv=>{const d=cv.dataset,pf=d.you&&cv.closest('.gpair,.pvs,.gvs')?.querySelector('canvas[data-f]'),ph=pf&&pf.getBoundingClientRect().height,cell=ph?Math.max(4,Math.round(ph/15)):+d.c||4;
   drawSp(cv,d.t?text(d.t,d.col==='pc'?pc():TH):charSp(C,0,false,true),cell,!d.t)})}
 const st=(t,c=4,col='')=>`<canvas data-t="${esc(t)}" data-c="${c}" data-col="${col}" role="img" aria-label="${esc(String(t).replace(/\|/g,' '))}"></canvas>`;
 
@@ -325,13 +358,13 @@ const PTS={leg:['Run for state legislature','Served in a state legislature',251,
 /* real first steps for a choice, shown after you pick it (checked Dec 1, 2026) */
 const REAL={staff:['https://www.house.gov/educators-and-students/college-internships','House internships, for real'],corps:['https://americorps.gov/','AmeriCorps, for real'],leg:['https://pluralpolicy.com/find-your-legislator','Meet your state legislators'],mayor:['https://ballotpedia.org/Sample_Ballot_Lookup','See the local races on your ballot']};
 /* Quorum's reaction to each pick (Sydney, Dec 1: make it fun). The jokes are the pigeon's; every number is the CRS count in PTS. */
-const QUIP={leg:'State legislature. 251 members of the 2025 Congress did this one. Nearly half. Very on-brand.',
-  law:'Law school. Three years, one bar exam, and the second most common line on a Congress résumé: about 182 members practiced law.',
-  biz:'A business! Congress loves a founder story. At least 163 members ran one.',
-  staff:'Fetching coffee for a member of Congress. Laugh all you want: at least 91 members started as staff.',
-  mayor:'Mayor. Ribbon cuttings, potholes, a giant pair of scissors. 38 members of the 2025 Congress were mayors.',
-  union:'Organizing your coworkers. Respect. Only 5 House members list it, so the game gives you 1 point. I make the game rules, not the real ones.',
-  corps:'AmeriCorps. A good deed, and 1 point, because only 3 members of the 2025 Congress did it. Coo.'};
+const QUIP={leg:'State legislature. {n|251 members} of the 2025 Congress did this one. Nearly half. Very on-brand.',
+  law:'Law school. Three years, one bar exam, and the second most common line on a Congress résumé: {n|about 182 members} practiced law.',
+  biz:'A business! Congress loves a founder story. {n|At least 163 members} ran one.',
+  staff:'Fetching coffee for a member of Congress. Laugh all you want: {n|at least 91 members} started as staff.',
+  mayor:'Mayor. Ribbon cuttings, potholes, a giant pair of scissors. {n|38 members} of the 2025 Congress were mayors.',
+  union:'Organizing your coworkers. Respect. Only {n|5 House members} list it, so the game gives you {p|1 point}. I make the game rules, not the real ones.',
+  corps:'AmeriCorps. A good deed, and {p|1 point}, because only {n|3 members} of the 2025 Congress did it. Coo.'};
 const pts=k=>Math.max(1,Math.round(PTS[k][2]/SEATS2*100)),plus=k=>PTS[k][2]+(k==='staff'||k==='biz'?'+':'');
 const CAST=[{name:'Maya',by:1992,look:{skin:1,hair:2,hc:0,fit:2,oc:1,extra:0,face:0},bio:'Just finished college. Nothing on her résumé yet.',ch:'The newcomer',start:[],seat:'B001248',order:['corps','union','staff','mayor','leg']},
   {name:'Dan',by:1976,look:{skin:3,hair:0,hc:0,fit:0,oc:3,extra:1,face:1},bio:'A lawyer in Dallas.',ch:'The lawyer',start:['law'],seat:'J000126',order:['biz','mayor','staff','corps','union','leg']},
@@ -352,26 +385,40 @@ const short=m=>m.name.replace(/\.$/,''),sur=m=>m.name.replace(/,? (Jr|Sr|II|III|
    (when the seat opens matters more than the résumé) comes from comparing the three. CH is the next chapter, OUT what each one ended with. */
 let CH=0,OUT=[];
 /* Election-day and still-there lines, one per election, so the wait doesn't repeat itself. Ages and counts are real. */
-const VOTE=[y=>`${y}. Election day. I brought snacks.`,y=>`${y}. Election day again. Fingers crossed. Well, toes.`,y=>`${y}. Third election. I've started a nest.`,y=>`${y}. Last one in this game. Big day.`];
-const KEPT=[(n,s)=>`${n} won again. Seat's still taken. Pull up a ledge.`,(n,s)=>`Still ${n}. In Congress since ${s}. Patience is a résumé line too. It isn't. But it should be.`,
-  (n,s,c)=>`${n} again. Fun fact: ${n75(c)} members are now 75 or older, up from ${n75(115)} in 2017.`,(n,s)=>`Still ${n}. I've stopped buying calendars.`];
+const VOTE=[y=>`${N(y)}. Election day. I brought snacks.`,y=>`${N(y)}. Election day again. Fingers crossed. Well, toes.`,y=>`${N(y)}. Third election. I've started a nest.`,y=>`${N(y)}. Last one in this game. Big day.`];
+const KEPT=[(n,s)=>`${O(n)} won again. Seat's still taken. Pull up a ledge.`,(n,s)=>`Still ${O(n)}. In Congress since ${N(s)}. Patience is a résumé line too. It isn't. But it should be.`,
+  (n,s,c)=>`${O(n)} again. Fun fact: ${N(n75(c))} members are now 75 or older, up from ${N(n75(115))} in 2017.`,(n,s)=>`Still ${O(n)}. I've stopped buying calendars.`];
 const track=cur=>`<ol class="gtrack" aria-label="Chapters">${CAST.map((p,i)=>`<li class="${OUT[i]?'done':''}${i===cur?' cur':''}"><b>${i+1}</b>${p.name}${OUT[i]?` <span>${ENDS[OUT[i].end]}</span>`:''}</li>`).join('')}</ol>`;
+/* The seat holder as the opponent (Sydney, Dec 1: "show up like a game boss"). Only facts: name, age, district, first year, House elections won.
+   Elections won = (2017 - first year) / 2, right for these three, who served in the House without a break. Never says anything about ability. */
+const won=g=>(2017-g[0])/2;
+function rival(m,g){return new Promise(res=>{const n=won(g),yrs=2017-g[0],me=RES.length?score():0;
+  const bar=(lab,a,b,mx)=>`<div class="gvb"><span class="gvl">${lab}</span><div class="gvt"><i class="you" style="--w:${a/mx*100}%"></i><b>${a}</b></div><div class="gvt foe"><b>${b}</b><i style="--w:${b/mx*100}%"></i></div></div>`;
+  over(`<div class="grival"><span class="mono">The seat holder · ${esc(g[1])}</span>
+    <div class="gvs"><figure>${fyou()}<figcaption><b class="hy">${ME.name}</b><span>${2017-ME.by}</span></figcaption></figure><i class="gvx" aria-hidden="true">VS</i><figure>${fmem(m.bg,m.by,12)}<figcaption><b class="ho">${esc(short(m))}</b><span>${m.yrs|0}</span></figcaption></figure></div>
+    <div class="gvbars">${bar('Years in the House',0,yrs,Math.max(yrs,10))}${bar('House elections won',0,n,Math.max(n,5))}</div>
+    <p class="gvn">${hl(`${O(short(m))} has held the seat since ${N(g[0])}.`)}</p>
+    <button class="pbtn" data-act="go">Get in line →</button></div>`,'rival');
+  setTimeout(SND.vs,RM.matches?0:450);foe(m,115);E('gover').onclick=e=>{if(e.target.closest('[data-act=go]'))res()}})}
+/* small badge under the résumé: who holds the seat now, and their age that Congress */
+function foe(m,c,st=''){const g=DB.game[m.bg],r=inC[c]&&inC[c].get(m.bg),el=E('gfoe');if(!el)return;
+  el.className='gfoe';void el.offsetWidth;el.className='gfoe'+(st?' '+st:'');el.innerHTML=`<span>Seat holder</span><b>${esc(sur(m))}</b><small>${st==='open'?'Seat open':`${r?r[8]|0:m.yrs|0} · since ${g[0]}`}</small>`;}
 function chapterCard(ci){return new Promise(res=>{G.mode='blank';G.dirty=true;const p=CAST[ci];
   over(`<div class="gcast gchap">${track(ci)}<span class="mono">Chapter ${ci+1} of 3</span><h2>${p.ch}</h2><canvas data-cast="${ci}" aria-hidden="true"></canvas><p><b>${p.name}, ${2017-p.by}.</b> ${p.bio}</p><button class="pbtn" data-act="go">Begin chapter ${ci+1}</button></div>`,'cast');
   const by0=C.by,cv=document.querySelector('#gover canvas[data-cast]');C.by=p.by;drawSp(cv,charSp({...C,...p.look,by:p.by}),5,false);C.by=by0;
   E('gover').onclick=e=>{if(e.target.closest('[data-act=go]'))res()}})}
 function choose(r,yr,note){return new Promise(res=>{const left=ME.order.filter(k=>!RES.includes(k)),opts=left.slice(0,3),s=score();
-  over(`<div class="gch">${note?`<p class="gnote">${note}</p>`:''}<p class="gchq">Two years until ${yr+1}. What's ${ME.name}'s move?</p>
+  over(`<div class="gch">${note?`<p class="gnote">${hl(note)}</p>`:''}<p class="gchq">${hl(`Two years until ${N(yr+1)}. What's ${Y(ME.name)}'s move?`)}</p>
     <div class="gopts" style="--n:${opts.length}">${opts.map((k,j)=>`<button class="gopt" data-k="${k}" style="--cc:${CC[k]};--j:${j}">${icon(k)}<b>${PTS[k][0]}</b><small class="gpv">+${pts(k)} point${pts(k)>1?"s":""}</small></button>`).join('')}</div>
-    <p class="gchn">${s} of ${READY} points. Common backgrounds in Congress score more.</p></div>`,'choose');
+    <p class="gchn">${hl(`${P(s+' of '+READY)} points. Common backgrounds in Congress score more.`)}</p></div>`,'choose');
   const o=E('gover');o.onclick=e=>{const b=e.target.closest('[data-k]');if(b&&!o.dataset.done){o.dataset.done=1;const k=b.dataset.k;RES.push(k);rec2();
-      b.classList.add('on');o.querySelector('.gopts').classList.add('shown');burst(b,[CC[k],'#f7f0df',getComputedStyle(E('gs')).getPropertyValue('--pc')]);o.querySelectorAll('.gopt').forEach(x=>{if(x!==b)x.classList.add('gdim')});
-      o.querySelector('.gchn').outerHTML=`<div class="gfact"><p class="gpts">+${pts(k)} point${pts(k)>1?"s":""}</p><p class="gquip"><b>Quorum</b>${QUIP[k]}</p>${REAL[k]?`<a class="glink greal" href="${REAL[k][0]}" target="_blank" rel="noopener">${REAL[k][1]} ↗</a>`:''}<button class="pbtn" data-next="1">${score()>=READY&&s<READY?'Ready. On to the election':'On to the election'} →</button></div>`;o.querySelector('[data-next]').focus({preventScroll:true});return}
+      SND.pick();setTimeout(SND.pts,260);b.classList.add('on');o.querySelector('.gopts').classList.add('shown');burst(b,[CC[k],'#f7f0df',getComputedStyle(E('gs')).getPropertyValue('--pc')]);o.querySelectorAll('.gopt').forEach(x=>{if(x!==b)x.classList.add('gdim')});
+      o.querySelector('.gchn').outerHTML=`<div class="gfact"><p class="gpts">+${pts(k)} point${pts(k)>1?"s":""}</p><p class="gquip"><b>Quorum</b>${hl(QUIP[k])}</p>${REAL[k]?`<a class="glink greal" href="${REAL[k][0]}" target="_blank" rel="noopener">${REAL[k][1]} ↗</a>`:''}<button class="pbtn" data-next="1">${score()>=READY&&s<READY?'Ready. On to the election':'On to the election'} →</button></div>`;o.querySelector('[data-next]').focus({preventScroll:true});return}
     if(e.target.closest('[data-next]')){delete o.dataset.done;res()}}})}
 const pair=(c,m,label)=>`<div class="gpair"><figure>${fyou()}<figcaption>${ME.name}<b>${page(c)}</b></figcaption></figure><figure>${fmem(m[0],m[1],12)}<figcaption>${label}<b>${m[2]}</b></figcaption></figure></div>`;
 function result2(c,m,r){return new Promise(res=>{const g=DB.game[m.bg],y=startYear(c)-1,open=g[2]===c,now=inC[c].get(m.bg);
   over(`<div class="gres"><span class="mono">Election ${r+1} of 4</span><h2>${open?'The seat is open.':'Still there.'}</h2>
-    ${open?`<p>${short(m)} ${g[4]?'moved to the Senate':'is no longer in the House'} after ${startYear(c)-g[0]} years.</p>`:`<p>${short(m)} kept the seat in the ${y} election.</p>${pair(c,[m.bg,m.by,now[8]],short(m))}<p class="gsm">${short(m)} has been in Congress since ${g[0]}.</p>`}
+    ${open?`<p>${hl(`${O(short(m))} ${g[4]?'moved to the Senate':'is no longer in the House'} after ${N(startYear(c)-g[0]+' years')}.`)}</p>`:`<p>${short(m)} kept the seat in the ${y} election.</p>${pair(c,[m.bg,m.by,now[8]],short(m))}<p class="gsm">${short(m)} has been in Congress since ${g[0]}.</p>`}
     <button class="pbtn" data-act="go">${open?'See what happens':r===3?'Walk on':'Keep walking'}</button></div>`,'res');
   E('gover').onclick=e=>{if(e.target.closest('[data-act=go]'))res()}})}
 /* End cards are pictures first (Sydney, Dec 1: "so dull and text heavy"): the four elections as a strip of dots (kept / opened), the score as a bar with the 75 line, the character in their colors. */
@@ -387,18 +434,18 @@ function ending(m,out){const g=DB.game[m.bg],s=score(),ready=s>=READY,su=out&&g[
     :`${ME.name} had ${s} of the game's ${READY} points, but ${short(m)}, ${now?now[8]:''}, has held the seat since ${g[0]} and was still there in 2025.`;
   const ci=CAST.indexOf(ME),key=ci+':'+RES.slice(ME.start.length).join(','),seen=played();if(!seen.includes(key)){seen.push(key);try{localStorage.setItem('wyt-paths',JSON.stringify(seen))}catch(e){}}
   const ends=[];(function walk(nd){if(nd.kids)nd.kids.forEach(walk);else ends.push(nd.end)})(tdata(ci).root);
-  const N=ends.length,nin=ends.filter(x=>x==='in').length;
-  const take=nin===0?(ends.every(x=>x==='closed')?`No choice could have changed this. On all ${N} of ${ME.name}'s paths, the seat never opened.`:`No choice could have changed this. All ${N} of ${ME.name}'s paths end with the seat opening too early.`)
-    :`Here the choices mattered: ${ME.name} gets in on ${nin} of ${N} paths, because the seat opened when ${ME.name} could be ready.`;
-  OUT[ci]={end,yr:out?yr:0,age:out?yr-ME.by:0,s,nin,N};if(CH<=ci)CH=ci+1;
+  const NP=ends.length,nin=ends.filter(x=>x==='in').length;
+  const take=nin===0?(ends.every(x=>x==='closed')?`No choice could have changed this. On all ${NP} of ${ME.name}'s paths, the seat never opened.`:`No choice could have changed this. All ${NP} of ${ME.name}'s paths end with the seat opening too early.`)
+    :`Here the choices mattered: ${ME.name} gets in on ${nin} of ${NP} paths, because the seat opened when ${ME.name} could be ready.`;
+  OUT[ci]={end,yr:out?yr:0,age:out?yr-ME.by:0,s,nin,N:NP};if(CH<=ci)CH=ci+1;
   const nx=ci<2?`<button class="pbtn" data-act="next">Chapter ${ci+2}: ${CAST[ci+1].name} →</button>`:`<button class="pbtn" data-act="final">What the three chapters show →</button>`;
-  const line=out?(ready?`Seat opened in ${yr}. You were ready.`:`Seat opened in ${yr}. You had ${s} of ${READY}.`)+(su?` It went to ${su[1]}, ${su[8]}.`:''):`${sur(m)} was still there in 2025.`;
-  const tk=nin===0?`All ${N} paths end this way.`:`${nin} of ${N} paths get in.`;
-  over(`<div class="gend gend2">${track(ci)}<div class="ghero"><canvas data-cast="${ci}" aria-hidden="true"></canvas><div><h2>${head}</h2><p class="gline">${line}</p></div></div>
+  const line=out?(ready?`Seat opened in ${N(yr)}. You were ready.`:`Seat opened in ${N(yr)}. You had ${P(s+' of '+READY)}.`)+(su?` It went to ${su[1]}, ${N(su[8])}.`:''):`${O(sur(m))} was still there in ${N(2025)}.`;
+  const tk=nin===0?`All ${NP} paths end this way.`:`${nin} of ${NP} paths get in.`;
+  over(`<div class="gend gend2">${track(ci)}<div class="ghero"><canvas data-cast="${ci}" aria-hidden="true"></canvas><div><h2>${head}</h2><p class="gline">${hl(line)}</p></div></div>
     <div class="gvis">${strip(m)}${sbar(s)}</div><p class="gtk">${tk}</p>
     ${nx}<button class="glink" data-act="tree">Could any choice have changed this? See every path</button>
     <div class="glinks"><button class="glink" data-act="doit">What you can do off the screen</button><button class="glink" data-act="again">Replay this chapter</button><button class="glink" data-act="rules">How the game works</button></div></div>`,'end');
-  castCv(ci,5);LAST=[m,out];if(end==='in')setTimeout(()=>burst(E('gover').querySelector('h2'),[...GR.flat(),'#f7f0df'],90,true),250);
+  castCv(ci,5);LAST=[m,out];setTimeout(end==='in'?SND.win:SND.lose,200);if(end==='in')setTimeout(()=>burst(E('gover').querySelector('h2'),[...GR.flat(),'#f7f0df'],90,true),250);
   E('gover').onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='rules')return rules();if(a==='doit')return showView('doit');if(a==='tree')return tree(ci);if(a==='again')return play({cast:ci});if(a==='next')return play({cast:ci+1});if(a==='final')return finale()}}
 /* After chapter 3: the three outcomes side by side, then the one thing they show. Ages and years are from the real seats. */
 function finale(){const cards=CAST.map((p,i)=>{const o=OUT[i],m=M115.find(x=>x.bg===p.seat),e=pathsOf(i),k=e.filter(x=>x==='in').length,c=GR[gi(p.by)];
@@ -407,7 +454,7 @@ function finale(){const cards=CAST.map((p,i)=>{const o=OUT[i],m=M115.find(x=>x.b
     <p class="gtk">One of three could get in. A House seat opens only when its member leaves.</p>
     <button class="pbtn" data-act="doit">You don't need a seat to start →</button>
     <div class="glinks"><button class="glink" data-act="tree">See every path</button><button class="glink" data-act="restart">Play again</button><button class="glink" data-act="explore">Explore the chamber</button></div></div>`,'end');
-  [0,1,2].forEach(i=>castCv(i,4));
+  [0,1,2].forEach(i=>castCv(i,4));SND.open();
   LAST=null;
   E('gover').onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='explore')return showView('explore');if(a==='doit')return showView('doit');if(a==='tree')return tree(1);if(a==='restart'){CH=0;OUT=[];return play({cast:0})}}}
 /* ---- Story tree (Sydney, Nov 17): every choice and ending for all three characters, as a map you can drag and zoom.
@@ -462,30 +509,33 @@ function tree(ci){
   sv.addEventListener('wheel',e=>{e.preventDefault();const r=sv.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0022),e.clientX-r.left,e.clientY-r.top)},{passive:false});
   o.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.act==='back')return LAST?ending(...LAST):finale();if(b.dataset.b)return band(b.dataset.b==='all'?'all':+b.dataset.b);if(b.dataset.z){const r=sv.getBoundingClientRect();zoom(b.dataset.z>0?1.4:1/1.4,r.width/2,r.height/2)}}}
 /* Leave game: back to the title screen from anywhere in a run (play() bumps G.run, which stops the old run's dialogue and walks) */
-document.addEventListener('click',e=>{if(e.target.closest('#gquit'))play('title')});
+document.addEventListener('click',e=>{if(e.target.closest('#gsnd')){SND.set(!SND.on);sndUI();if(SND.on)SND.tap();return}
+  if(e.target.closest('#gquit'))play('title');const b=e.target.closest('#gs button');if(b&&!b.classList.contains('gopt'))SND.tap()});
 async function play(mode){
   const run=++G.run,ok=async p=>{const v=await p;if(run!==G.run)throw 0;return v};
   try{
-    scene(0);setWx(0);hideDlg();E('ghud').hidden=true;E('gs').classList.remove('play');RES=[];E('grec').innerHTML='';G.cv=[];G.lit=null;G.side=false;Object.assign(G,{char:false,bird:false,walk:false,talk:false,vote:null});
+    sndUI();scene(0);setWx(0);hideDlg();E('ghud').hidden=true;E('gs').classList.remove('play');RES=[];E('grec').innerHTML='';E('gfoe').innerHTML='';G.cv=[];G.lit=null;G.side=false;Object.assign(G,{char:false,bird:false,walk:false,talk:false,vote:null});
     let ci=mode&&mode.cast!=null?mode.cast:null,fromTitle=ci==null;if(fromTitle)ci=await ok(titleScene());
     if(!(fromTitle&&ci===0))await ok(chapterCard(ci));ME=CAST[ci];Object.assign(C,ME.look,{name:ME.name,by:ME.by});tint();
     const m=M115.find(x=>x.bg===ME.seat),g=DB.game[m.bg];
     unover();Object.assign(G,{mode:'world',char:true,bird:true});E('gs').classList.add('play');E('ghud').hidden=false;setYear(2017);sew();
     RES=[...ME.start];rec2();
-    const mine=ME.start.length?` ${ME.name} starts with ${score()} points.`:'';
+    const mine=ME.start.length?` ${ME.name} starts with ${P(score()+' points')}.`:'';
     if(ci===0){
       await ok(q(`Coo. I'm Quorum. I live on the Capitol roof, and I see everything.`));
-      await ok(q(`You're ${ME.name}, ${2017-ME.by}, and you want ${g[1]}'s seat in the House. Small problem: ${short(m)}, ${m.yrs}, has held it since ${g[0]}.`));
-      await ok(q(`You could run against ${short(m)}, but members who run again rarely lose. So we wait for the seat to open. Meanwhile, build a résumé: ${READY} points and you're ready.`,["Let's go"]));
-    }else await ok(q(`Coo, a new face. You're ${ME.name}, ${2017-ME.by}, and you want ${g[1]}'s seat, held by ${short(m)}, ${m.yrs}, since ${g[0]}.${mine} Same rules.`,["Let's go"]));
+      await ok(q(`You're ${Y(ME.name+', '+(2017-ME.by))}, and you want ${N(g[1])}'s seat in the House. Small problem: someone's sitting in it.`));
+      await ok(rival(m,g));unover();
+      await ok(q(`You could run against ${O(sur(m))}, but members who run again rarely lose. So we wait for the seat to open. Meanwhile, build a résumé: ${P(READY+' points')} and you're ready.`,["Let's go"]));
+    }else{await ok(q(`Coo, a new face. You're ${Y(ME.name+', '+(2017-ME.by))}, and you want ${N(g[1])}'s seat.${mine} Guess who's in it.`));
+      await ok(rival(m,g));unover();await ok(q(`Same rules: wait for the seat to open, and get to ${P(READY+' points')}.`,["Let's go"]))}
     let out=0,note='';
     for(let r=0;r<4;r++){const c=PC[r],y=startYear(c)-1,yr=2017+2*r;
       hideDlg();if(ME.order.some(k=>!RES.includes(k))){await ok(choose(r,yr,note));unover()}
       scene(r+1);const w=walk(STOP.e[r],y);await ok(blurt(VOTE[r](y),1100));await ok(w);
-      hideDlg();G.vote={r,t0:performance.now()};await ok(sleep(1300));G.vote=null;setYear(startYear(c));
-      if(g[2]===c){await ok(result2(c,m,r));unover();out=c;break}
-      await ok(blurt(KEPT[r](sur(m),g[0],c),2000));
-      note=`${y}: ${sur(m)} kept the seat.`;
+      hideDlg();G.vote={r,t0:performance.now()};[700,1000,1300].forEach(ms=>setTimeout(()=>{if(run===G.run)SND.ballot()},RM.matches?0:ms-300));await ok(sleep(1300));G.vote=null;setYear(startYear(c));
+      if(g[2]===c){foe(m,c,'open');SND.open();await ok(result2(c,m,r));unover();out=c;break}
+      SND.kept();await ok(blurt(KEPT[r](sur(m),g[0],c),2000));
+      note=`${N(y)}: ${O(sur(m))} kept the seat.`;foe(m,c,'hit');
     }
     hideDlg();scene(0);await ok(walk(STOP.cap));E('ghud').hidden=true;ending(m,out);
   }catch(e){if(e!==0)throw e}
