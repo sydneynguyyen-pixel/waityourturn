@@ -256,7 +256,7 @@ body.stitch #v-play #gs.play .gdlg,#gs.play .gdlg{top:var(--dy);bottom:auto}
 /* Dec 1: shorter, chattier game. Last election's result sits above the question; Quorum's reaction to a pick is a speech bubble. */
 .gover .gnote{font:400 14px/1.3 var(--body);color:var(--pc,var(--th));padding:6px 14px;border-radius:999px;border:1px solid rgba(247,240,223,.22)}
 .gover .gquip{position:relative;max-width:46ch;padding:14px 18px;border-radius:16px 16px 16px 4px;background:rgba(247,240,223,.1);border:1px solid rgba(247,240,223,.2);text-align:left;color:var(--th)}
-.gover .gquip b{display:block;font:600 12px/1 var(--body);color:var(--pc,var(--th));margin-bottom:6px}
+.gover .gquip>b:first-child{display:block;font:600 12px/1 var(--body);color:var(--pc,var(--th));margin-bottom:6px}
 /* ---- Color round (Sydney, Dec 1: "visuals can be more colorful"). Brighter photos with a hue wash per scene, the character's ombre (--pc to --pc2) on the dialog, résumé and buttons, a color per choice (--cc), bursts on picks and on "You got in". ---- */
 .gs.play .gbg{filter:blur(9px) saturate(1.3) brightness(.68)}
 .gwash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 0% 0%,var(--w1,#ff8fb1),transparent 60%),radial-gradient(120% 90% at 100% 100%,var(--w2,#8f7bff),transparent 60%);mix-blend-mode:soft-light;opacity:.75;transition:background 1.2s,opacity .6s}
