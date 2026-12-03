@@ -376,7 +376,7 @@ const MEAN=[['Intern on Capitol Hill','Interned on Capitol Hill','91+','At least
    ['Start a business','Started a business','163+','At least 135 House members and 28 senators in 2025 owned, founded or ran a business.']];
 /* ---- Restructure (Sydney, Nov 17, from class feedback): three characters on three real seats, a résumé score built from real shares of members, and a stated game rule.
    Seats were picked by when they really opened: TX-26 at the 2024 election, TX-30 at the 2022 election, KY-5 not by 2025.
-   Balance (Sydney, Nov 17): Maya gets four turns but only steps a new graduate can take (no law degree or business), so her best path reaches 72 of 75; Dan starts with law only, and 12 of his 27 paths get in.
+   Balance (Sydney, Nov 17): Maya gets four turns but only steps a new graduate can take (no law degree or business), so her best path reaches 72 of 75; Dana starts with law only, and 12 of her 27 paths get in.
    Each choice shows how many of the 535 members of the 2025 Congress share that background (CRS R48535, updated Aug 4 2025, from members' own CQ profiles).
    Points: that count as a share of the 535 seats, rounded. They are a game score: members overlap, so the points are not a share of anything when added up.
    Cards hide the points and the count until you pick (Sydney, Nov 17: showing them first gives the answer away). */
@@ -404,7 +404,7 @@ const QUIP={leg:'State legislature. {n|251 members} of the 2025 Congress did thi
   corps:'AmeriCorps. A good deed, and {p|1 point}, because only {n|3 members} of the 2025 Congress did it. Coo.'};
 const pts=k=>Math.max(1,Math.round(PTS[k][2]/SEATS2*100)),plus=k=>PTS[k][2]+(k==='staff'||k==='biz'?'+':'');
 const CAST=[{name:'Maya',by:1992,look:{skin:1,hair:2,hc:0,fit:2,oc:1,extra:0,face:0},bio:'Just finished college. Nothing on her résumé yet.',ch:'The newcomer',start:[],seat:'B001248',order:['corps','union','staff','mayor','leg']},
-  {name:'Dan',by:1976,look:{skin:3,hair:0,hc:0,fit:0,oc:3,extra:1,face:1},bio:'A lawyer in Dallas.',ch:'The lawyer',start:['law'],seat:'J000126',order:['biz','mayor','staff','corps','union','leg']},
+  {name:'Dana',by:1976,look:{skin:3,hair:1,hc:0,fit:1,oc:3,extra:5,face:1},bio:'A lawyer in Dallas.',ch:'The lawyer',start:['law'],seat:'J000126',order:['biz','mayor','staff','corps','union','leg']},
   {name:'Rosa',by:1959,look:{skin:2,hair:4,hc:5,fit:1,oc:4,extra:3,face:0},bio:'A state legislator who runs a family business.',ch:'The veteran',start:['leg','biz'],seat:'R000395',order:['mayor','edu','npo','staff','union']}];
 const ICO={leg:['.....#.....','....###....','...#####...','..#######..','.#########.','###########','.#.#.#.#.#.','.#.#.#.#.#.','.#.#.#.#.#.','###########','###########'],
   law:['.....#.....','.#########.','.#...#...#.','#.#..#..#.#','#.#..#..#.#','###..#..###','.....#.....','.....#.....','.....#.....','...#####...','..#######..'],
@@ -426,7 +426,7 @@ const card=(lab,name,cls,rows,pic='<canvas class="gpic" aria-hidden="true"></can
 const rec2=()=>{const s=score(),y=G.year||2017;E('grec').innerHTML=`<div class="gbox">${card('You',ME?ME.name:'','hy',[['Age',y-C.by],['Points',`${s} of ${READY}${s>=READY?' ✓':''}`],['Waiting',`${y-2017} years`]])}</div><div class="gbox gprog"><div class="gmeter" role="img" aria-label="${s} of ${READY} points"><i style="width:${Math.min(100,s/READY*100)}%"></i></div><div class="gric">${RES.map(k=>`<span title="${PTS[k][1]} +${pts(k)}" aria-label="${PTS[k][1]}">${icon(k)}</span>`).join('')}</div>${seatRow()}</div>`;
   const cv=E('grec').querySelector('.gpic');if(cv)drawSp(cv,charSp(C,0,false,true),3,true)};
 const short=m=>m.name.replace(/\.$/,''),sur=m=>m.name.replace(/,? (Jr|Sr|II|III|IV)\.?$/,'').split(' ').pop(); /* surname for Quorum's chattier lines */
-/* Chapters (Sydney, Dec 1): the game is linear. Everyone plays Maya, then Dan, then Rosa, each as a chapter, so the point
+/* Chapters (Sydney, Dec 1): the game is linear. Everyone plays Maya, then Dana, then Rosa, each as a chapter, so the point
    (when the seat opens matters more than the résumé) comes from comparing the three. CH is the next chapter, OUT what each one ended with. */
 let CH=0,OUT=[];
 /* Election-day and still-there lines, one per election, so the wait doesn't repeat itself. Ages and counts are real. */
@@ -546,7 +546,7 @@ function tree(ci){
   const W=EX+NW+40,H=y;
   over(`<div class="gtree"><div class="gtbar"><div><h2>Every path</h2><p>Every way the game can go. Paths you have played are bright, this one in your color; the rest are greyed out until you play them. Drag to move, scroll or pinch to zoom.</p></div>
     <div class="gtbtns"><span class="gtseg">${bands.map((b,i)=>`<button data-b="${i}"${i===ci?' class="on"':''}>${b[2]}</button>`).join('')}<button data-b="all">All</button></span><span class="gtseg"><button data-z="-1" aria-label="Zoom out">−</button><button data-z="1" aria-label="Zoom in">+</button></span><button class="pbtn" data-act="back">Back</button></div></div>
-    <svg class="gtsv" role="img" aria-label="Story tree: every choice and ending for Maya, Dan and Rosa"><g class="gtg">${svg}</g><rect class="thbg" x="0" y="0" width="100%" height="44"/><g class="gth">${heads.map((h,i)=>`<text class="th" data-x="${i<5?40+i*CW:EX}" y="27">${h}</text>`).join('')}</g></svg></div>`,'tree');
+    <svg class="gtsv" role="img" aria-label="Story tree: every choice and ending for Maya, Dana and Rosa"><g class="gtg">${svg}</g><rect class="thbg" x="0" y="0" width="100%" height="44"/><g class="gth">${heads.map((h,i)=>`<text class="th" data-x="${i<5?40+i*CW:EX}" y="27">${h}</text>`).join('')}</g></svg></div>`,'tree');
   const o=E('gover'),sv=o.querySelector('.gtsv'),g=o.querySelector('.gtg'),ths=[...o.querySelectorAll('.th')],V={x:0,y:0,s:1},T={x:0,y:0,s:1},vel={x:0,y:0};
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let drag=false,first=true,lt=0;
   /* V is what is drawn, T is where it is heading; each frame V eases toward T. Column heads stay one size and only follow x. */
@@ -587,7 +587,7 @@ async function play(mode){
       await ok(q(`Coo. I'm Quorum. I live on the Capitol roof, and I see everything.`));
       await ok(q(`You're ${Y(ME.name+', '+(2017-ME.by))}, and you want ${N(g[1])}'s seat in the House. Small problem: someone's sitting in it.`));
       await ok(rival(m,g));unover();
-      await ok(q(`You could run against ${O(sur(m))}, but members who run again rarely lose. So we wait for the seat to open. The rule: have ${P(READY+' points')} when it opens. Open too early, and someone else gets it.`,["Let's go"]));
+      await ok(q(`You could run against ${O(sur(m))}, but from 2018 to 2024, House members who ran again won ${N('91 to 97%')} of the time. So we wait for the seat to open. The rule: have ${P(READY+' points')} when it opens. Open too early, and someone else gets it.`,["Let's go"]));
     }else{await ok(q(`Coo, a new face. You're ${Y(ME.name+', '+(2017-ME.by))}, and you want ${N(g[1])}'s seat.${mine} Guess who's in it.`));
       await ok(rival(m,g));unover();await ok(q(`Same rule: have ${P(READY+' points')} when the seat opens.`,["Let's go"]))}
     let out=0,note='';

@@ -1353,6 +1353,9 @@ body.menu #smeter{opacity:0!important;pointer-events:none}
 /* Round 53 (Dec 2): Safari does not clip blurred layers to a rounded overflow:hidden box, so the stage photo spilled past the window's edge. clip-path clips reliably; the outer shadow goes with it. */
 #v-play .gs{clip-path:inset(0 round 28px)}
 @media (max-width:760px){#v-play .gs{clip-path:inset(0 round 20px)}}
+/* Round 54 (Dec 2): the rules chapter asks its question above the step counter */
+#rules .rq{margin:0 0 18px;font:500 17px/1.3 var(--display);color:#f4f1e8;opacity:.85;letter-spacing:0;text-transform:none}
+#h1789 span{display:block}#h1789 span+span{margin-top:.15em;color:#ffc65c}
 </style>
 
 <canvas id="abg" aria-hidden="true"></canvas>
@@ -1402,7 +1405,7 @@ body.menu #smeter{opacity:0!important;pointer-events:none}
   <div class="morerow" id="morerow" hidden></div>
 </section>
 <div id="v-about">
-  <h2 class="sec big">Since 1789</h2>
+  <h2 class="sec big" id="h1789">Since 1789</h2>
   <p class="lede">The median age of every Congress, from the 1st to the 119th.</p>
   <div class="hero" id="hero">
     <div class="duo"><figure><canvas id="cutY" aria-hidden="true"></canvas><figcaption id="capY"></figcaption></figure><figure><canvas id="cutO" aria-hidden="true"></canvas><figcaption id="capO"></figcaption></figure></div>
@@ -1413,8 +1416,8 @@ body.menu #smeter{opacity:0!important;pointer-events:none}
   </div>
   <section class="block" id="history" aria-labelledby="histh" data-tab="Since 1789">
     <h2 class="sec" id="histh">Every Congress since 1789</h2>
-    <p class="take" id="histtake"></p>
     <div class="hchart" id="hchart"><div class="htip" id="htip" hidden></div></div>
+    <p class="take" id="histtake"></p>
     <div class="morerow"><details class="more"><summary>About this chart</summary><p>Each column is one Congress, measured on the day it first convened (January 3 for the 115th to 119th, the Congresses in the chamber, shaded). Voting members only; territorial delegates are left out until statehood. Birth dates are missing for up to a third of members in the earliest Congresses, so those medians use known dates only. In older records a member who filled a vacancy is listed for the whole Congress, so a few seats count two people. Congress grew from 89 to 535 voting members, so counts before 1913 are not directly comparable.</p></details><details class="htable more"><summary>Show as a table</summary><div id="htable"></div></details></div>
   </section>
   <section class="block" id="young" aria-labelledby="youngh" data-tab="Generations" data-with="hero">
@@ -1592,6 +1595,7 @@ body.menu #smeter{opacity:0!important;pointer-events:none}
     </ol></section>
     <section class="srcgroup"><h3>What members did before Congress (Play)</h3><ol class="cite">
       <li>Congressional Research Service. <i>Membership of the 119th Congress: A Profile</i>. Report R48535, updated August 4, 2025. Counts of prior jobs and offices, as members list them in their CQ Member Profiles. Read through EveryCRSReport, because Congress.gov blocks scripts. <a href="https://www.everycrsreport.com/files/2025-08-04_R48535_d135ab24cff65e3e05f84deb42f69a1bd799e5d0.html">everycrsreport.com</a></li>
+      <li>OpenSecrets. <i>Reelection Rates in Congress, 1964–2024</i>. House incumbents who ran again won 91% (2018), 94.7% (2020), 93.2% (2022) and 96.6% (2024) of their races. Based on FEC data released February 6, 2025. Read December 2, 2026. <a href="https://www.opensecrets.org/elections-hub/reelection-rates" target="_blank" rel="noopener">opensecrets.org</a></li>
     </ol></section>
     <section class="srcgroup"><h3>Voting record and roll calls</h3><ol class="cite">
       <li>Lewis, Jeffrey B., Keith Poole, Howard Rosenthal, Adam Boche, Aaron Rudkin, and Luke Sonnet. <i>Voteview: Congressional Roll-Call Votes Database</i>. DW-NOMINATE scores, member files and 119th Congress roll-call votes. <a href="https://voteview.com/data">voteview.com/data</a></li>
@@ -1924,7 +1928,7 @@ let mFrom=null;function modal(id){const B=document.body,was=B.dataset.modal;if(!
 document.addEventListener('click',e=>{const o=e.target.closest('[data-modal]:not(body)');if(o){modal(o.dataset.modal);return}if(e.target.closest('.mx,#mveil'))modal(null)});addEventListener('keydown',e=>{if(e.key==='Escape')modal(null)});
 function menu(open){document.body.classList.toggle('menu',open);const b=$('menub');if(b)b.setAttribute('aria-expanded',open)}
 /* The story, top to bottom (Sydney, Nov 17): chamber, history, generations, how Congress works, then the game. [element, label, photo, menu view] */
-const CHAPS=[['cpin','The room today','chamber','room'],['explore','Explore','chamber','explore'],['v-about','Since 1789','about','hist'],['gens','Who they are','gen','gens'],['rules','The rules','how','how'],['v-hub','Your turn','play','play'],['doit','Your move','chamber','doit']];
+const CHAPS=[['cpin','The room today','chamber','room'],['explore','Explore','chamber','explore'],['v-about','Since 1789','about','hist'],['gens','Who they are','gen','gens'],['rules','Why you wait','how','how'],['v-hub','Your turn','play','play'],['doit','Your move','chamber','doit']];
 function chapter(){const B=document.body,r=$('rail');if(!r||B.classList.contains('playing')){document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.view==='play'?'page':'false'));return}
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches,act=B.classList.contains('act');let cur=0;CHAPS.forEach(([id],i)=>{const e=$(id);if(!still)e.style.setProperty('--o',act?0:Math.max(0,Math.min(1,-e.getBoundingClientRect().top/innerHeight*1.3)).toFixed(3));if(e.offsetParent&&e.getBoundingClientRect().top<=innerHeight*.5)cur=i;if(e.getBoundingClientRect().top<innerHeight*.88)e.classList.add('in')});
   r.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',i===cur?'step':'false'));
@@ -2184,6 +2188,7 @@ $('vtable').innerHTML=DB.votes.map(v=>`<div><small>${v.n}</small><span><b>${v.t}
 const HIST=DB.hist,ord=n=>n+(n%100>10&&n%100<14?'th':({1:'st',2:'nd',3:'rd'})[n%10]||'th'),hyr=h=>+h[1].slice(0,4),
   hday=h=>new Date(h[1]+'T00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
 {const mx=HIST.reduce((a,h)=>h[4]>a[4]?h:a),m70=HIST.reduce((a,h)=>h[5]>a[5]?h:a),sh=h=>h[5]/h[3],ms=HIST.reduce((a,h)=>sh(h)>sh(a)?h:a);
+  {const a=HIST[0],z=HIST[HIST.length-1];$('h1789').innerHTML=`<span>In ${hyr(a)}, the typical member was ${Math.round(a[4])}.</span> <span>In ${hyr(z)}: ${Math.round(z[4])}.</span>`} /* Dec 2: lead with the one comparison; the record line sits under the chart */
   $('histtake').innerHTML=`The ${ord(m70[0])} Congress (${hyr(m70)}) has the most members aged 70 or older of any Congress: <b>${m70[5]}</b>${ms===m70?`, also the largest share (${Math.round(100*sh(m70))}%)`:''}. The oldest median member was in the ${ord(mx[0])} (${hyr(mx)}), at ${fmt(mx[4])}.`;
   $('htable').innerHTML='<table><thead><tr><th>Congress</th><th>Convened</th><th>Listed</th><th>Median age</th><th>Aged 70+</th><th>Birth dates known</th></tr></thead><tbody>'+HIST.slice().reverse().map(h=>`<tr><td>${ord(h[0])}</td><td>${hday(h)}</td><td>${h[2]}</td><td>${fmt(h[4])}</td><td>${h[5]}</td><td>${h[3]}</td></tr>`).join('')+'</tbody></table>'}
 let hi=null;
@@ -2253,7 +2258,7 @@ pager($('v-how'),'.hblock');pager($('v-cham'),'#v-chamber,#history,#young,#membe
 {const all=DB.data[119].filter(r=>GRID[r[0]]).sort((a,b)=>a[5]-b[5]),y=all[0],o=all[all.length-1],pop=DB.pop[2025],
   beat=(id,h)=>{const e=document.createElement('section');e.className='beat';e.id=id;e.innerHTML=h;return e};
   $('gens').before(beat('beat2',`<div class="bduo"><figure><canvas class="typein" id="btO" role="img" aria-label="Portrait of ${o[1]} drawn in typed characters"></canvas><figcaption>${o[1]}<span>born ${o[6]}</span></figcaption></figure><figure><canvas class="typein" id="btY" role="img" aria-label="Portrait of ${y[1]} drawn in typed characters"></canvas><figcaption>${y[1]}<span>born ${y[6]}</span></figcaption></figure></div><p>The oldest member and the youngest were born <b>${y[6]-o[6]} years</b> apart.</p>`));
-  $('v-how').before(beat('beat3','<p>The Constitution sets a minimum age to serve: <b>25</b> for the House, <b>30</b> for the Senate.</p><p>It sets no maximum age.</p>'));
+  $('v-how').before(beat('beat3','<p>You have to be <b>25</b> to join the House, and <b>30</b> to join the Senate.</p><p>There\'s no age you have to leave.</p>'));
   face($('btO'),{bg:o[0],g:gi(o[6])},'beatO',24,30,9);face($('btY'),{bg:y[0],g:gi(y[6])},'beatY',24,30,9);
   const io=new IntersectionObserver(en=>en.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);if(x.target.id==='beat2')setTimeout(()=>{wash('beatO');wash('beatY')},1900)}}),{rootMargin:'0px 0px -18% 0px'});document.querySelectorAll('.beat,#hchart').forEach(e=>io.observe(e))}
 /* The whole game is played in the last chapter (Sydney, Nov 17): the stage sits under the chapter title, full width and one window tall, and starts the first time it comes near the screen. */
@@ -2328,9 +2333,9 @@ window.jmb=el=>{if(RM.matches||!el)return;el.classList.remove('sw');void el.offs
     L.addEventListener('pointerdown',e=>{const li=e.target.closest('li[data-i]');if(!li)return;e.preventDefault();pick(hits[+li.dataset.i])});
     q.addEventListener('blur',()=>setTimeout(close,120))}
   /* The rules (Sydney, Nov 17): one pinned screen, three scroll steps, in place of the How Congress works tabs. The grids are plain seats, not members: nothing here says which senators are up. */
-  const RS=[['Two chambers','The House has 435 seats, split among the states by population. The Senate has 100, two for each state. A bill has to pass both.'],['Terms','A House term is 2 years. A Senate term is 6. Neither chamber limits how many terms a member can serve.'],['On the ballot in 2026','Every House seat is up on November 3, 2026, and 35 of the 100 Senate seats: 33 regular elections and 2 special elections, in Ohio and Florida.']];
-  const g=(n,up,cols)=>Array.from({length:n},(_,i)=>`<i${i<up?' class="up"':''} style="--n:${i};--d:${(i/cols|0)+(i%cols)*.6}">#</i>`).join(''),ru=document.createElement('section');ru.id='rules';ru.setAttribute('aria-label','The rules');
-  ru.innerHTML=`<div class="rpin"><div class="rtxt"><span class="rk"><b id="rkn">1</b> of ${RS.length}</span><div class="rsteps">${RS.map(([h,p])=>`<div class="rstep"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div><p class="rsrc">U.S. Constitution, Article I and the 17th Amendment; 2 U.S.C. § 7. Links are under <button data-modal="v-sources">About this site</button>.</p></div>
+  const RS=[['One seat per district','The House has 435 seats, and each district gets one. The Senate has 100, two for each state.'],['No term limits','A House term is 2 years, and members can run again as many times as they like. From 2018 to 2024, the ones who did won 91 to 97% of the time.'],['Your next chance: November 3, 2026','Every House seat is on the ballot, and 35 of the 100 Senate seats: 33 regular elections and 2 special elections, in Ohio and Florida.']]; /* Dec 2: framed as why it is hard to get in; the rate is OpenSecrets, cited under Sources */
+  const g=(n,up,cols)=>Array.from({length:n},(_,i)=>`<i${i<up?' class="up"':''} style="--n:${i};--d:${(i/cols|0)+(i%cols)*.6}">#</i>`).join(''),ru=document.createElement('section');ru.id='rules';ru.setAttribute('aria-label',"Why can't you just take a seat?");
+  ru.innerHTML=`<div class="rpin"><div class="rtxt"><h2 class="rq">Why can't you just take a seat?</h2><span class="rk"><b id="rkn">1</b> of ${RS.length}</span><div class="rsteps">${RS.map(([h,p])=>`<div class="rstep"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div><p class="rsrc">U.S. Constitution, Article I and the 17th Amendment; 2 U.S.C. § 7; OpenSecrets. Links are under <button data-modal="v-sources">About this site</button>.</p></div>
     <div class="rpic"><div class="rch"><span class="rlab"><b>House</b> 435 seats</span><div class="rgrid" aria-hidden="true">${g(435,435,29)}</div><div class="rterm" aria-hidden="true"><i></i><i></i><i></i></div><span class="rtl">6 years = 3 House elections</span></div>
     <div class="rch s"><span class="rlab"><b>Senate</b> 100 seats</span><div class="rgrid" aria-hidden="true">${g(100,35,25)}</div><div class="rterm" aria-hidden="true"><i></i></div><span class="rtl">6 years = 1 Senate election</span></div></div></div>`;
   $('v-how').before(ru);const rst=[...ru.querySelectorAll('.rstep')];let rc=-1;
@@ -2351,8 +2356,8 @@ window.jmb=el=>{if(RM.matches||!el)return;el.classList.remove('sw');void el.offs
   const o70=mem.filter(c=>c.m.age>=70),s70=new Set(o70.map(c=>c.st)).size,f1=v=>(Math.round(v*10)/10).toFixed(1).replace(/\.0$/,'');
   const del=d=>`${SC[d.k][3]}${SC[d.k][3].endsWith('s')?"'":"'s"} ${d.n} members have a median age of ${f1(d.md)}.`;
   const MS4=[['Where they serve','Each mark is one member of the 119th Congress, grouped around the state they represent. States with more people send more House members.',()=>1],
-    ['70 or older',`${o70.length} members were 70 or older on January 3, 2025. They represent ${s70} of the 50 states.`,c=>c.m.age>=70],
-    ['The oldest delegation',del(old),c=>c.st===old.k],['The youngest delegation',del(yng),c=>c.st===yng.k]];
+    ['How many are 70 or older?',`${o70.length} members were 70 or older on January 3, 2025. They represent ${s70} of the 50 states.`,c=>c.m.age>=70],
+    ['Which state sends the oldest delegation?',del(old),c=>c.st===old.k],['And the youngest?',del(yng),c=>c.st===yng.k]];
   const sec=document.createElement('section');sec.id='usmap';sec.setAttribute('aria-label','Where they serve');
   sec.innerHTML=`<div class="mpin"><div class="mtxt"><span class="rk"><b id="mkn">1</b> of ${MS4.length}</span><div class="msteps">${MS4.map(([h,p])=>`<div class="mstep"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div><p class="rsrc">Marks are grouped around each state's center, so shapes are approximate; Alaska and Hawaii are moved and Alaska is shrunk. Ages on January 3, 2025.</p></div><div class="mpic"><canvas id="mcv" role="img" aria-label="Map of the United States with one character per member of Congress, colored by generation"></canvas><div class="mcard" id="mcard" aria-hidden="true"></div></div></div>`;
   $('v-about').after(sec);CHAPS.splice(CHAPS.findIndex(c=>c[0]==='v-about')+1,0,['usmap','Where they serve','about','map']);
